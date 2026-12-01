@@ -145,6 +145,17 @@
     });
   }
 
+  document.querySelectorAll(".rw-seek").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const v = document.getElementById(btn.dataset.target);
+      if (!v) return;
+      const t = Number(btn.dataset.t || 0);
+      const go = () => { v.currentTime = t; v.play().catch(() => {}); };
+      if (v.readyState >= 1) go();
+      else { v.addEventListener("loadedmetadata", go, { once: true }); v.load(); }
+    });
+  });
+
   K.page(render);
   K.reveal();
 })();

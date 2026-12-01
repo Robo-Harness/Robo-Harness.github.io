@@ -19,6 +19,7 @@
       <div class="by"><b>Knowin</b> · <span lang="en">Technical Report · November 2026</span><span lang="zh">技术报告 · 2026 年 11 月</span></div>
       <div class="buttons">
         <a class="btn dark" href="showcase.html"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span lang="en">Rollouts</span><span lang="zh">测试录像</span></a>
+        <a class="btn" href="#realworld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="m17 10 4-2v8l-4-2z"/></svg><span lang="en">Real-World</span><span lang="zh">真机演示</span></a>
         <a class="btn" href="leaderboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span lang="en">Leaderboard</span><span lang="zh">榜单</span></a>
         <a class="btn" href="results.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 4v16"/></svg><span lang="en">Per-task Results</span><span lang="zh">逐任务成绩</span></a>
       </div>
@@ -36,9 +37,9 @@
       <div class="eyebrow"><span lang="en">Abstract</span><span lang="zh">摘要</span></div>
       <h2><span lang="en">Reasoning that lands in the physical world</span><span lang="zh">让推理稳定落到物理世界</span></h2>
       <p lang="en">Language models can write programs that drive robots, yet the same model can score several times higher or lower depending on the system built around it. KnowinAgent-RoboDojo treats that system as the object of design. The agent acts by submitting short programs; a trackable execution layer turns controller limits into planning constraints; budget governance is centred on native action steps and rejects premature completion; and an evidence-grounded evolution loop converts a few practice episodes into frozen, verifiable task knowledge.</p>
-      <p lang="en">Across all 54 task variants of the RoboDojo simulation benchmark, KnowinAgent-RoboDojo reaches <b>87.60</b>, the highest score under the official five-dimension formula. Most tasks are mastered with just <b>two evolving episodes</b>, and 11 of 12 randomized-layout variants are solved with no additional evolving.</p>
+      <p lang="en">Across all 54 task variants of the RoboDojo simulation benchmark, KnowinAgent-RoboDojo reaches <b>87.60</b>, the highest score under the official five-dimension formula. Most tasks are mastered with just <b>two evolving episodes</b>, and 11 of 12 randomized-layout variants are solved with no additional evolving. The same architecture also transfers to a physical dual-arm AgileX Piper tabletop station, completing real-world counterparts of precision and multi-object tasks online without demonstrations.</p>
       <p lang="zh">语言模型已经能够编写程序驱动机器人，但同一个模型在不同系统之上的表现可以相差数倍。KnowinAgent-RoboDojo 把这套系统本身作为设计对象：智能体以短程序作为动作；可跟踪执行层把控制器的跟踪极限转化为规划约束；预算治理以原生动作步数为中心，并拦截过早的“完成”判断；证据化的进化闭环把少量练习回合沉淀为冻结、可校验的任务知识。</p>
-      <p lang="zh">在 RoboDojo 仿真基准全部 54 个任务变体上，KnowinAgent-RoboDojo 取得 <b>87.60</b> 分，为官方五维计分公式下的最高成绩。多数任务只需 <b>2 个进化回合</b>即可掌握，12 个随机布局变体中有 11 个无需任何额外进化。</p>
+      <p lang="zh">在 RoboDojo 仿真基准全部 54 个任务变体上，KnowinAgent-RoboDojo 取得 <b>87.60</b> 分，为官方五维计分公式下的最高成绩。多数任务只需 <b>2 个进化回合</b>即可掌握，12 个随机布局变体中有 11 个无需任何额外进化。同一套框架也已部署至物理双臂 AgileX Piper 桌面平台，在无示教数据条件下在线完成高精度与多物体真机操作任务。</p>
     </div>
   </section>
 
@@ -137,6 +138,61 @@
       </div>
       <div class="tiles" id="tiles"></div>
       <a class="more" href="showcase.html"><span lang="en">Browse all rollouts</span><span lang="zh">浏览全部录像</span> →</a>
+    </div>
+  </section>
+
+  <section class="section soft" id="realworld">
+    <div class="shell">
+      <div class="reveal">
+        <div class="eyebrow"><span lang="en">Real-World</span><span lang="zh">真机部署</span></div>
+        <h2><span lang="en">Closed-loop execution on a physical dual-arm station</span><span lang="zh">双臂真机平台上的闭环执行</span></h2>
+        <p class="lead"><span lang="en">We deploy KnowinAgent-RoboDojo on physical counterparts of two RoboDojo tasks — <b>arrange_largest_number</b> and <b>insert_tubes</b> — on a dual-arm AgileX Piper tabletop station with two calibrated fixed cameras and two wrist RGB cameras. Both tasks synthesize executable programs online from live metric perception, with zero demonstrations, no prior task skills, no live score feedback, and no mid-episode human resets.</span><span lang="zh">我们将 KnowinAgent-RoboDojo 部署至物理双臂 AgileX Piper 桌面平台（配备两台标定固定视角相机与两台腕部 RGB 相机），完成两个 RoboDojo 对应真机任务（<b>arrange_largest_number</b> 与 <b>insert_tubes</b>）。两项任务均基于实时度量感知在线生成并执行程序，无需示教数据、先验任务技能、实时分数反馈或中途人工复位。</span></p>
+      </div>
+
+      <div class="rw-grid">
+        <article class="rw-card reveal">
+          <video id="rw-num" src="media/real/arrange_largest_number.mp4" poster="media/real/arrange_largest_number.jpg" controls playsinline preload="metadata"></video>
+          <div class="rw-body">
+            <div class="rw-head">
+              <h3>arrange_largest_number</h3>
+              <span class="rw-meta"><span lang="en">8, 9, 5 → 985 · 0 demos</span><span lang="zh">8, 9, 5 → 985 · 零示教</span></span>
+            </div>
+            <p class="rw-desc"><span lang="en">Infers the largest three-digit sequence (985) and allocates digits across both arms by reachability. Uses left-wrist RGB to recover from a slipped narrow-waist pinch via an outer-lobe regrasp, corrects a +43.9° yaw skew to −2.5°, and recovers from a tabletop Z-guard trigger on the right arm.</span><span lang="zh">从无序数字块推断最大三位数（985）并按可达性分配双臂。借助左腕 RGB 检出窄腰脱夹并切换外侧重抓，将 +43.9° 的偏航偏差纠正至 −2.5°，并在右臂触发桌面 Z 限位后自主恢复完成摆放。</span></p>
+            <div class="rw-events">
+              <button class="rw-seek" type="button" data-target="rw-num" data-t="26.7"><b>00:27</b><span lang="en">Wrist re-center (9)</span><span lang="zh">腕部重居中（9）</span></button>
+              <button class="rw-seek" type="button" data-target="rw-num" data-t="54.1"><b>00:54</b><span lang="en">Empty-jaw slip (8)</span><span lang="zh">检出脱夹（8）</span></button>
+              <button class="rw-seek" type="button" data-target="rw-num" data-t="75.0"><b>01:15</b><span lang="en">Outer-lobe regrasp</span><span lang="zh">外侧重抓</span></button>
+              <button class="rw-seek" type="button" data-target="rw-num" data-t="94.6"><b>01:35</b><span lang="en">Yaw +43.9° → −2.5°</span><span lang="zh">偏航 +43.9° → −2.5°</span></button>
+              <button class="rw-seek" type="button" data-target="rw-num" data-t="133.1"><b>02:13</b><span lang="en">Z-guard recovery (5)</span><span lang="zh">Z 限位恢复（5）</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="rw-card reveal">
+          <video id="rw-tube" src="media/real/insert_tubes.mp4" poster="media/real/insert_tubes.jpg" controls playsinline preload="metadata"></video>
+          <div class="rw-body">
+            <div class="rw-head">
+              <h3>insert_tubes</h3>
+              <span class="rw-meta"><span lang="en">Transparent tube · 0 demos</span><span lang="zh">透明试管 · 零示教</span></span>
+            </div>
+            <p class="rw-desc"><span lang="en">A transparent test tube breaks raw RGB-D depth along its refractive body. Grasps the opaque blue cap, relies on calibrated two-view triangulation with a ray-gap gate that rejects an 11.3 mm ambiguous match without motion (refined to 2.9 mm), and applies bounded lateral shifts to seat the tube upright.</span><span lang="zh">透明试管会导致原始 RGB-D 深度在折射管壁处失效。智能体抓握不透明蓝盖并垂直提起，基于双目标定三角测量与射线门控在无运动前提下拦截 11.3 mm 歧义匹配（收敛至 2.9 mm），再经受限横向微调稳固入孔。</span></p>
+            <div class="rw-events">
+              <button class="rw-seek" type="button" data-target="rw-tube" data-t="16.7"><b>00:17</b><span lang="en">Blue cap grasp</span><span lang="zh">抓握蓝盖</span></button>
+              <button class="rw-seek" type="button" data-target="rw-tube" data-t="45.2"><b>00:45</b><span lang="en">Ray-gap gate (2.9 mm)</span><span lang="zh">射线门控（2.9 mm）</span></button>
+              <button class="rw-seek" type="button" data-target="rw-tube" data-t="68.1"><b>01:08</b><span lang="en">2-view socket shift</span><span lang="zh">双视入孔微调</span></button>
+              <button class="rw-seek" type="button" data-target="rw-tube" data-t="100.6"><b>01:41</b><span lang="en">Seated &amp; released</span><span lang="zh">入座释放</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <figure class="fig frame reveal"><a href="assets/img/realworld-rollouts.png" target="_blank" rel="noopener"><img src="assets/img/realworld-rollouts.png" alt="Real-world end-to-end task progression for arrange_largest_number and insert_tubes" loading="lazy"></a>
+        <figcaption><span lang="en"><b>Figure 3.</b> End-to-end physical task progression on the dual-arm AgileX Piper station. (a) <span class="tid">arrange_largest_number</span>: bimanual placement of digits 9, 8, and 5 into the target sequence 985. (b) <span class="tid">insert_tubes</span>: grasping the opaque cap of a transparent test tube, lifting it upright, and seating it into the rack socket.</span><span lang="zh"><b>图 3</b>　双臂 AgileX Piper 真机平台的端到端任务过程。(a) <span class="tid">arrange_largest_number</span>：双臂协同将 9、8、5 依次排成 985；(b) <span class="tid">insert_tubes</span>：抓握透明试管蓝色管盖、垂直提起并插入试管架孔位。</span></figcaption></figure>
+
+      <figure class="fig frame reveal"><a href="assets/img/realworld-diagnostics.png" target="_blank" rel="noopener"><img src="assets/img/realworld-diagnostics.png" alt="Real-world closed-loop active perception and online self-correction diagnostics" loading="lazy"></a>
+        <figcaption><span lang="en"><b>Figure 4.</b> Closed-loop active perception and online self-correction during physical execution. (a) <span class="tid">arrange_largest_number</span>: left-wrist RGB detects a slipped narrow-waist pinch and switches to an outer-lobe grasp, then head-view geometry catches a +43.9° yaw skew near the 45° readability bound and straightens it to −2.5°. (b) <span class="tid">insert_tubes</span>: calibrated two-view triangulation detects an 11.4 mm eccentric contact at the socket mouth, lifts to re-triangulate (11.2 → 7.7 mm), and guides axial seating.</span><span lang="zh"><b>图 4</b>　真机执行中的主动感知与在线闭环自纠错。(a) <span class="tid">arrange_largest_number</span>：左腕 RGB 检出窄腰脱夹并切换外侧抓握，随后头部视角检出接近 45° 阈值的 +43.9° 偏航角并重抓校正至 −2.5°；(b) <span class="tid">insert_tubes</span>：双目标定三角测量在孔口检出 11.4 mm 偏心接触，抬升重测（11.2 → 7.7 mm）并经受限微调完成轴向入孔。</span></figcaption></figure>
+
+      <p class="evalnote"><span lang="en">Hardware setup: dual-arm AgileX Piper with two fixed calibrated cameras and two wrist RGB cameras. Execution runs under workspace safety bounds without live score feedback or mid-episode resets; videos accelerate transit segments and slow down during closed-loop recovery events.</span><span lang="zh">硬件配置：双臂 AgileX Piper，配备两台标定固定视角相机与两台腕部 RGB 相机。全过程在工作空间安全约束下运行，无实时分数反馈与中途人工复位；视频在常规搬运阶段加速，在闭环纠错阶段放慢展示。</span></p>
     </div>
   </section>
 
