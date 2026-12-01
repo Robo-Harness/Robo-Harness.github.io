@@ -13,6 +13,7 @@
     ["leaderboard.html", "Leaderboard", "榜单"],
     ["results.html", "Per-task", "逐任务"],
     ["showcase.html", "Rollouts", "录像"],
+    ["realworld.html", "Real-World", "真机"],
   ];
   const link = ([h, en, zh]) => `<a href="${h}" class="${h === here ? "on" : ""}">${both(en, zh)}</a>`;
   const here = location.pathname.split("/").pop() || "index.html";
