@@ -10,7 +10,6 @@
 
   const PAGES = [
     ["index.html", "Overview", "概览"],
-    ["index.html#realworld", "Real-World", "真机"],
     ["leaderboard.html", "Leaderboard", "榜单"],
     ["results.html", "Per-task", "逐任务"],
     ["showcase.html", "Rollouts", "录像"],
