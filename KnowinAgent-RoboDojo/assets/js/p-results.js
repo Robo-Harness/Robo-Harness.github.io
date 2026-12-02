@@ -49,7 +49,7 @@
     if (state.sort === "train") list.sort((a, b) => (a.training ?? 99) - (b.training ?? 99) || b.me[m] - a.me[m]);
     const fmt = (c) => (c ? (m === "score" ? K.f2(c.score) : `${K.f1(c.sr)}%`) : "—");
     const td = (c, cls = "") => `<td class="h ${cls}" style="background:${K.heat(c?.[m])}">${fmt(c)}</td>`;
-    $("heat").querySelector("thead").innerHTML = `<tr><th>${K.L("Task", "任务")}</th><th class="r" style="white-space:nowrap">${K.L("Evolving eps.", "进化回合")}</th><th class="r">KnowinAgent-RoboDojo</th>
+    $("heat").querySelector("thead").innerHTML = `<tr><th>${K.L("Task", "任务")}</th><th class="r" style="white-space:nowrap">${K.L("Evolving eps.", "进化回合")}</th><th class="r">KnowinAgent-for-RoboDojo</th>
       ${cmp.map((x) => `<th class="r">${K.esc(x)}</th>`).join("")}<th class="r">${K.L("Best published", "官网最佳")}</th><th class="r">Δ</th></tr>`;
     const row = (r) => `<tr class="click" data-link="${r.link}"><td class="tid">${r.id}</td>
       <td class="r" style="color:var(--muted)">${r.reuse ? `0<span class="sub">${K.L("reuses standard", "沿用标准布局")}</span>` : r.training ?? "—"}</td>

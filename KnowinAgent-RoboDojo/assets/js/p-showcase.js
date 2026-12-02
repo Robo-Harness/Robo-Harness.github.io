@@ -33,7 +33,7 @@
       .filter(Boolean).map((x) => `<span>${K.esc(x)}</span>`).join("");
     $("d-desc").textContent = K.L(t.description_en, t.description);
 
-    const bars = [{ m: "KnowinAgent-RoboDojo", v: t.score, me: true }, ...O.compare.map((m) => ({ m, v: O.per_task[m]?.[t.id]?.score })).filter((x) => x.v != null)];
+    const bars = [{ m: "KnowinAgent-for-RoboDojo", v: t.score, me: true }, ...O.compare.map((m) => ({ m, v: O.per_task[m]?.[t.id]?.score })).filter((x) => x.v != null)];
     $("d-cmp").innerHTML = bars.map((b) => `<div class="mb ${b.me ? "me" : ""}"><span class="n">${K.esc(b.m)}</span><div class="t"><i data-w="${b.v}"></i></div><span class="v">${K.f1(b.v)}</span></div>`).join("");
     K.grow($("d-cmp"));
 

@@ -26,7 +26,7 @@
   const top = document.createElement("header");
   top.className = "top";
   top.innerHTML = `<div class="shell">
-      <a class="logo" href="index.html"><img src="assets/img/favicon.svg" alt="">KnowinAgent-RoboDojo</a>
+      <a class="logo" href="index.html"><img src="assets/img/favicon.svg" alt="">KnowinAgent-for-RoboDojo</a>
       <nav class="links">${PAGES.map(link).join("")}</nav>
       <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="zh">中文</button></div>
       <button class="menu" aria-label="Menu">${both("Menu", "菜单")}</button>
@@ -37,7 +37,7 @@
   const foot = document.createElement("footer");
   foot.className = "foot";
   foot.innerHTML = `<div class="shell">
-      <div><b style="color:var(--ink)">KnowinAgent-RoboDojo</b> · Knowin · 2026</div>
+      <div><b style="color:var(--ink)">KnowinAgent-for-RoboDojo</b> · Knowin · 2026</div>
       <nav>${PAGES.map(link).join("")}</nav>
       <div class="fine">${EVALNOTE}</div>
     </div>`;
@@ -76,7 +76,7 @@
       return { score: mean(g.map((t) => t.score)), sr: mean(g.map(sr)) };
     };
     const r = {
-      model: "KnowinAgent-RoboDojo", team: "Knowin", type: "agent", me: true,
+      model: "KnowinAgent-for-RoboDojo", team: "Knowin", type: "agent", me: true,
       generalizationStd: dim("Generalization", (t) => !t.random),
       generalizationRand: dim("Generalization", (t) => t.random),
       precision: dim("Precision"), longHorizon: dim("Long-Horizon"), memory: dim("Memory"), open: dim("Open"),

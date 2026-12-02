@@ -97,8 +97,8 @@
     ].map(([v, k]) => `<div><div class="v">${v}</div><div class="k">${k}</div></div>`).join("");
 
     $("lb-lead").innerHTML = K.L(
-      `Under the official five-dimension formula, KnowinAgent-RoboDojo scores <b>${K.f2(me.average.score)}</b>, ahead of the strongest published entry, ${K.esc(top.model)} (${K.f2(top.average.score)}), and far above the official reference harness built on the same base model. Switch dimensions to re-rank.`,
-      `在官方五维计分公式下，KnowinAgent-RoboDojo 得分 <b>${K.f2(me.average.score)}</b>，高于官网榜单最高的 ${K.esc(top.model)}（${K.f2(top.average.score)}），也远高于同一基座模型的官方参考外壳。切换维度可重新排序。`);
+      `Under the official five-dimension formula, KnowinAgent-for-RoboDojo scores <b>${K.f2(me.average.score)}</b>, ahead of the strongest published entry, ${K.esc(top.model)} (${K.f2(top.average.score)}), and far above the official reference harness built on the same base model. Switch dimensions to re-rank.`,
+      `在官方五维计分公式下，KnowinAgent-for-RoboDojo 得分 <b>${K.f2(me.average.score)}</b>，高于官网榜单最高的 ${K.esc(top.model)}（${K.f2(top.average.score)}），也远高于同一基座模型的官方参考外壳。切换维度可重新排序。`);
 
     const budgets = Object.keys(R.variants_by_training).map(Number).sort((a, b) => a - b);
     const maxN = Math.max(...budgets.map((b) => R.variants_by_training[b]));

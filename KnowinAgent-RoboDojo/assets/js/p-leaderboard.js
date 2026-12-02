@@ -40,7 +40,7 @@
   }
   function render() {
     $("figures").innerHTML = [
-      [K.f2(me.average.score), K.L("KnowinAgent-RoboDojo overall score", "KnowinAgent-RoboDojo 综合得分")],
+      [K.f2(me.average.score), K.L("KnowinAgent-for-RoboDojo overall score", "KnowinAgent-for-RoboDojo 综合得分")],
       [`#${me.rank}<small>/ ${rows.length}</small>`, K.L("rank among all simulation entries", "在全部仿真方法中的排名")],
       [`+${K.f2(me.average.score - top.average.score)}`, K.L(`over the strongest published entry (${top.model})`, `领先官网最高的 ${top.model}`)],
       [(() => { const [y, mo, d] = O.snapshot.split("-").map(Number);
