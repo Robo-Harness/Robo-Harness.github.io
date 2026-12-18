@@ -2,7 +2,7 @@
   "board": "RoboDojo-Agent, Separate mode",
   "date": "2026-12-17",
   "seed": 3,
-  "episodes": 2300,
+  "episodes": 1700,
   "dims": [
     { "id": "generalization", "en": "Generalization", "zh": "泛化", "tasks": 12, "score": 81.84, "sr": 79.33 },
     { "id": "precision", "en": "Precision", "zh": "精度", "tasks": 8, "score": 82.01, "sr": 81.00 },
