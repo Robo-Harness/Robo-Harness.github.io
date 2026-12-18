@@ -3,183 +3,248 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KnowinAgent-for-RoboDojo: An Evolvable, Cost-Efficient, and General Embodied Agent Framework for Complex Bimanual Tasks</title>
-  <meta name="title-en" content="KnowinAgent-for-RoboDojo: An Evolvable, Cost-Efficient, and General Embodied Agent Framework for Complex Bimanual Tasks">
-  <meta name="title-zh" content="KnowinAgent-for-RoboDojo：面向复杂双臂任务的可进化、低成本、通用具身智能体框架">
-  <meta name="description" content="KnowinAgent-for-RoboDojo reaches 87.60 on the RoboDojo simulation benchmark, mastering most tasks within two evolving episodes.">
+  <title>KnowinAgent-Uni Lite: One Task-Agnostic Agent Harness for Every RoboDojo Task</title>
+  <meta name="title-en" content="KnowinAgent-Uni Lite: One Task-Agnostic Agent Harness for Every RoboDojo Task">
+  <meta name="title-zh" content="KnowinAgent-Uni Lite：一套与任务无关的智能体系统，覆盖全部 RoboDojo 任务">
+  <meta name="description" content="KnowinAgent-Uni Lite runs every RoboDojo task with the same prompts, robot SDK and configuration. Official RoboDojo-Agent leaderboard (Separate mode, Open excluded, 2026-12-17): 85.45 score and 83.69% success rate over 2,300 episodes, first by success rate among rule-conforming Agent entries.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/knowin.css">
 </head>
-<body>
+<body data-site="uni">
   <section class="hero">
     <div class="shell">
-      <div class="kicker">RoboDojo · Bimanual Manipulation</div>
-      <h1>Knowin<b>Agent</b><wbr><span class="rd">-for-RoboDojo</span></h1>
-      <p class="tag"><span lang="en">An evolvable, cost-efficient, and general embodied agent framework for complex bimanual tasks</span><span lang="zh">面向复杂双臂任务的可进化、低成本、通用具身智能体框架</span></p>
-      <div class="by"><b>Knowin</b> · <a href="https://arxiv.org/abs/2612.01893" target="_blank" rel="noopener"><span lang="en">Technical Report (arXiv:2612.01893)</span><span lang="zh">技术报告（arXiv:2612.01893）</span></a> · <span lang="en">December 2026</span><span lang="zh">2026 年 12 月</span></div>
+      <div class="kicker">KnowinAgent-for-RoboDojo · RoboDojo Agent Track</div>
+      <h1>Knowin<b>Agent</b><wbr><span class="rd">-Uni Lite</span></h1>
+      <p class="tag"><span lang="en">One task-agnostic agent harness for every RoboDojo task</span><span lang="zh">一套与任务无关的智能体系统，覆盖全部 RoboDojo 任务</span></p>
+      <div class="by"><b>Knowin</b> · <span lang="en">official RoboDojo-Agent leaderboard entry, listed 2026-12-17</span><span lang="zh">RoboDojo-Agent 官方榜单条目，2026-12-17 上榜</span> · <code class="k">knowin-agent</code> 1.0.0</div>
       <div class="buttons">
-        <a class="btn dark" href="https://arxiv.org/abs/2612.01893" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span lang="en">Technical Report</span><span lang="zh">技术报告</span></a>
-        <a class="btn" href="showcase.html"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span lang="en">Rollouts</span><span lang="zh">测试录像</span></a>
-        <a class="btn" href="leaderboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span lang="en">Leaderboard</span><span lang="zh">榜单</span></a>
-        <a class="btn" href="results.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 4v16"/></svg><span lang="en">Per-task Results</span><span lang="zh">逐任务成绩</span></a>
+        <a class="btn dark" href="https://github.com/Robo-Harness/KnowinAgent-for-RoboDojo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg><span lang="en">Code</span><span lang="zh">代码</span></a>
+        <a class="btn" href="https://github.com/XPolicyLab/XPolicyLab/pull/222" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 8.5v7M18 15.5V9a3 3 0 0 0-3-3h-4"/></svg>XPolicyLab PR #222</a>
+        <a class="btn" href="https://robodojo-benchmark.com/leaderboard" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span lang="en">Official leaderboard</span><span lang="zh">官方榜单</span></a>
+        <a class="btn" href="https://robodojo-benchmark.com/leaderboard/rollouts/KnowinAgent?bench=sim" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span lang="en">Official rollouts</span><span lang="zh">官方回放</span></a>
+        <a class="btn" href="https://arxiv.org/abs/2612.01893" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span lang="en">Technical report</span><span lang="zh">技术报告</span></a>
+        <a class="btn" href="rsi.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span lang="en">RSI version</span><span lang="zh">RSI 版本</span></a>
       </div>
-      <figure class="teaser">
-        <video src="media/hero-20261105.mp4" poster="media/hero-20261105.jpg" autoplay muted loop playsinline></video>
-        <figcaption><span lang="en"><b>Test-time rollouts</b> on eight RoboDojo tasks — frozen knowledge, no score feedback, a single attempt per episode.</span><span lang="zh">八个 RoboDojo 任务上的<b>测试回合</b>：知识冻结、无分数反馈、每局仅一次机会。</span></figcaption>
-      </figure>
-      <div class="figures" id="figures"></div>
-      <p class="evalnote" data-evalnote></p>
+      <p class="note"><span lang="en">The technical report (arXiv:2612.01893) describes the earlier RSI version. Uni edition in preparation.</span><span lang="zh">技术报告（arXiv:2612.01893）介绍的是早期 RSI 版本，Uni 版报告正在准备中。</span></p>
+      <div class="figures">
+        <div><div class="v">83.69<small>%</small></div><div class="k"><span lang="en">success rate; first among rule-conforming Agent entries</span><span lang="zh">成功率，在符合规则的 Agent 条目中排第一</span></div></div>
+        <div><div class="v">85.45</div><div class="k"><span lang="en">average score; second, behind HERON-WorldRUA (85.87)</span><span lang="zh">平均分，排第二，HERON-WorldRUA 为 85.87</span></div></div>
+        <div><div class="v">2,300</div><div class="k"><span lang="en">official episodes: 46 task configurations × 50</span><span lang="zh">官方评测局数：46 个任务配置 × 每个 50 局</span></div></div>
+        <div><div class="v">34</div><div class="k"><span lang="en">tasks run with the same prompts, SDK and configuration</span><span lang="zh">个任务共用同一套 prompt、SDK 与配置</span></div></div>
+      </div>
+      <p class="evalnote"><span lang="en">RoboDojo-Agent leaderboard, Separate mode, Seed 3. The average is the equal-weight mean of Generalization, Precision, Long-Horizon and Memory; Open is not included. Ranks count rule-conforming entries only, and the entries use different base models.</span><span lang="zh">RoboDojo-Agent 榜单，Separate 模式，Seed 3。平均分为泛化、精度、长程、记忆四个维度的等权平均，不含 Open。排名只统计符合规则的条目，各条目的基座模型不同。</span></p>
     </div>
   </section>
 
   <section class="section" id="abstract">
     <div class="narrow abstract reveal">
       <div class="eyebrow"><span lang="en">Abstract</span><span lang="zh">摘要</span></div>
-      <h2><span lang="en">Reasoning that lands in the physical world</span><span lang="zh">让推理稳定落到物理世界</span></h2>
-      <p lang="en">Language models can write programs that drive robots, yet the same model can score several times higher or lower depending on the system built around it. KnowinAgent-for-RoboDojo treats that system as the object of design. The agent acts by submitting short programs; a trackable execution layer turns controller limits into planning constraints; budget governance is centred on native action steps and rejects premature completion; and an evidence-grounded evolution loop converts a few practice episodes into frozen, verifiable task knowledge.</p>
-      <p lang="en">Across all 54 task variants of the RoboDojo simulation benchmark, KnowinAgent-for-RoboDojo reaches <b>87.60</b>, the highest score under the official five-dimension formula. Most tasks are mastered with just <b>two evolving episodes</b>, and 11 of 12 randomized-layout variants are solved with no additional evolving. The same architecture also transfers to a physical dual-arm AgileX Piper tabletop station, completing real-world counterparts of precision and multi-object tasks online without demonstrations.</p>
-      <p lang="zh">语言模型已经能够编写程序驱动机器人，但同一个模型在不同系统之上的表现可以相差数倍。KnowinAgent-for-RoboDojo 把这套系统本身作为设计对象：智能体以短程序作为动作；可跟踪执行层把控制器的跟踪极限转化为规划约束；预算治理以原生动作步数为中心，并拦截过早的“完成”判断；证据化的进化闭环把少量练习回合沉淀为冻结、可校验的任务知识。</p>
-      <p lang="zh">在 RoboDojo 仿真基准全部 54 个任务变体上，KnowinAgent-for-RoboDojo 取得 <b>87.60</b> 分，为官方五维计分公式下的最高成绩。多数任务只需 <b>2 个进化回合</b>即可掌握，12 个随机布局变体中有 11 个无需任何额外进化。同一套框架也已部署至物理双臂 AgileX Piper 桌面平台，在无示教数据条件下在线完成高精度与多物体真机操作任务。</p>
+      <h2><span lang="en">Everything task-specific is worked out inside the episode</span><span lang="zh">任务相关的内容都在当局内生成</span></h2>
+      <p lang="en">KnowinAgent-Uni Lite runs every RoboDojo task with the same prompts, robot SDK and configuration. It has no per-task skills and no task-name branches, and it carries no memory from one episode to the next. Each episode starts a fresh coding agent (GPT-6.3 Astra, reasoning xhigh, through Codex CLI) in a sandboxed container. The agent reads the official Detail Description of the task, sees three RGB cameras and the robot's proprioception, and controls both arms by writing short Python programs against a general robot SDK. When the official preview videos are provided, it can inspect them and write a helper for the current episode; that helper is deleted when the episode ends.</p>
+      <p lang="en">On the official RoboDojo-Agent leaderboard (Separate mode, Seed 3; 34 base tasks plus 12 randomized cluttered variants, 50 episodes each, 2,300 episodes in total), Uni Lite scores <b>85.45</b> with an <b>83.69%</b> success rate, averaged over four dimensions without Open. Among rule-conforming Agent entries on 2026-12-17, this is the highest success rate and the second-highest average score, behind HERON-WorldRUA (85.87). The entries use different base models.</p>
+      <p lang="en">Some limits should be stated plainly. The agent reads the official preview videos, so this is not a zero-demonstration system. The code submission, XPolicyLab PR #222, is still open. Several tasks remain weak, for example play_Xylophone (10.00) and fill_egg_holder (23.10). No network was trained or fine-tuned, and we have no ablation under the official protocol, so we do not attribute the result to individual modules.</p>
+      <p lang="zh">KnowinAgent-Uni Lite 用同一套 prompt、机器人 SDK 和配置运行 RoboDojo 的全部任务。它没有按任务准备的技能，代码里也没有按任务名分支，局与局之间不保留记忆。每一局都会在沙箱容器中启动一个全新的编程智能体（GPT-6.3 Astra，reasoning xhigh，经 Codex CLI 运行）。智能体读取官方给出的任务详细描述（Detail Description），看到三路 RGB 相机画面和机器人本体感知，通过编写简短的 Python 程序调用通用机器人 SDK 来控制双臂。如果提供了官方预览视频，它可以查看视频，并为当前这一局写一个辅助函数；该函数在本局结束时删除。</p>
+      <p lang="zh">在 RoboDojo-Agent 官方榜单上（Separate 模式，Seed 3；34 个基础任务加 12 个随机杂乱布局变体，每个 50 局，共 2,300 局），Uni Lite 取得 <b>85.45</b> 分、<b>83.69%</b> 成功率（四个维度平均，不含 Open）。在 2026-12-17 符合规则的 Agent 条目中，成功率最高，平均分第二，第一为 HERON-WorldRUA（85.87）。各条目使用的基座模型不同。</p>
+      <p lang="zh">有几点需要说明：智能体会查看官方预览视频，因此不是“零演示”系统；代码提交 XPolicyLab PR #222 目前仍处于未合并状态；部分任务仍明显偏弱，例如 play_Xylophone（10.00）和 fill_egg_holder（23.10）。系统没有训练或微调任何网络；我们也没有在官方协议下做消融实验，所以不把成绩归因到单个模块。</p>
     </div>
   </section>
 
   <section class="section soft" id="results">
     <div class="shell">
       <div class="reveal">
-        <div class="eyebrow"><span lang="en">Results</span><span lang="zh">结果</span></div>
-        <h2><span lang="en">Leading the RoboDojo simulation leaderboard</span><span lang="zh">位居 RoboDojo 仿真榜首</span></h2>
-        <p class="lead" id="lb-lead"></p>
+        <div class="eyebrow"><span lang="en">Official results</span><span lang="zh">官方成绩</span></div>
+        <h2><span lang="en">RoboDojo-Agent leaderboard, 2026-12-17</span><span lang="zh">RoboDojo-Agent 官方榜单，2026-12-17</span></h2>
+        <p class="lead"><span lang="en">Seed 3, 46 task configurations (34 base tasks and 12 <code class="k">_random</code> cluttered variants), 50 episodes each. Each Generalization task combines 25 standard and 25 randomized episodes. All numbers below are the evaluator's, as listed on the <a class="more" style="margin:0" href="https://robodojo-benchmark.com/leaderboard" target="_blank" rel="noopener">official leaderboard</a>.</span><span lang="zh">Seed 3，46 个任务配置（34 个基础任务与 12 个 <code class="k">_random</code> 随机杂乱变体），每个 50 局。每个泛化任务由标准布局与随机布局各 25 局合并。以下数字均为官方评测结果，见<a class="more" style="margin:0" href="https://robodojo-benchmark.com/leaderboard" target="_blank" rel="noopener">官方榜单</a>。</span></p>
       </div>
-      <div class="controls">
-        <div class="seg" id="lb-dim"></div>
-        <div class="seg" id="lb-metric"><button data-v="score" class="on">Score</button><button data-v="sr">SR</button></div>
-        <div class="seg" id="lb-scope"><button data-v="sel" class="on"><span lang="en">Selected</span><span lang="zh">代表方法</span></button><button data-v="top"><span lang="en">Top 15</span><span lang="zh">前 15 名</span></button></div>
-      </div>
-      <div class="lb-grid">
-        <figure class="radar-card">
-          <div class="radar" id="radar"></div>
-          <div class="radar-legend" id="radar-legend"></div>
-          <figcaption class="cap"><span lang="en"><b>Five-dimension profile.</b> Click a method to show or hide it.</span><span lang="zh"><b>五维能力分布。</b>点击方法名可显示或隐藏。</span></figcaption>
-        </figure>
-        <div class="rank" id="rank"></div>
-      </div>
-      <p class="evalnote"><span lang="en">KnowinAgent-for-RoboDojo: 5 test episodes per variant. Other methods: official RoboDojo leaderboard, 25–50 episodes per task.</span><span lang="zh">KnowinAgent-for-RoboDojo：每个变体 5 局测试；其他方法：RoboDojo 官网榜单，每个任务 25–50 局。</span></p>
-      <a class="more" href="leaderboard.html"><span lang="en">Full leaderboard</span><span lang="zh">查看完整榜单</span> →</a>
-    </div>
-  </section>
 
-  <section class="section" id="training">
-    <div class="shell">
-      <div class="reveal">
-        <div class="eyebrow"><span lang="en">Evolving</span><span lang="zh">进化</span></div>
-        <h2><span lang="en">Most tasks are mastered in two evolving episodes</span><span lang="zh">多数任务两个进化回合即可掌握</span></h2>
-        <p class="lead"><span lang="en">Each evolving episode is a practice run with score feedback; a review agent that never touches the simulator then distils the evidence into skills and lessons, which are frozen before testing. We count the evolving episodes behind every frozen knowledge version, following its full lineage.</span><span lang="zh">每个进化回合是一局带分数反馈的练习；之后由不接触仿真器的复盘智能体把证据提炼为技能与经验，冻结后再进入测试。我们沿完整的知识链路，统计每份冻结知识背后的进化回合数。</span></p>
-      </div>
-      <div class="grid2" style="margin-top:44px">
+      <div class="grid2" style="margin-top:36px">
         <div class="reveal">
-          <div class="cols" id="cols"></div>
-          <div class="cols-x" id="cols-x"></div>
-          <div class="legend"><span><i style="background:var(--accent)"></i>100 in all five tests</span><span><i style="background:var(--gray)"></i>Other variants</span></div>
-          <p class="cap"><span lang="en"><b>Figure 1.</b> Task variants by the number of evolving episodes behind their frozen knowledge.</span><span lang="zh"><b>图 1</b>　按冻结知识背后的进化回合数统计任务变体。</span></p>
+          <h3 style="margin:0 0 4px;font-size:17px;letter-spacing:-.02em"><span lang="en">By dimension</span><span lang="zh">分维度成绩</span></h3>
+          <div class="tbl-wrap"><table class="bt" id="dim-tbl"></table></div>
+          <p class="cap" id="split-cap"></p>
         </div>
-        <div class="facts reveal" id="facts"></div>
+        <figure class="radar-card reveal" style="margin:0">
+          <div class="controls" style="margin:0 0 8px;justify-content:center">
+            <div class="seg" id="u-metric"><button data-v="score" class="on">Score</button><button data-v="sr">SR</button></div>
+          </div>
+          <div class="radar" id="u-radar"></div>
+          <div class="radar-legend" id="u-legend"></div>
+          <figcaption class="cap"><span lang="en"><b>Four-dimension profile</b> of the rule-conforming Agent entries. Hover a name to highlight it.</span><span lang="zh">符合规则的 Agent 条目的<b>四维分布</b>。悬停名称可高亮。</span></figcaption>
+        </figure>
       </div>
-      <h3 style="margin:64px 0 4px;font-size:19px;letter-spacing:-.02em"><span lang="en">Returns beyond four episodes</span><span lang="zh">四个回合之后的收益</span></h3>
-      <p class="cap" style="margin-top:0"><span lang="en">Tasks whose lineage was tested both at ≤ 4 and at 6 evolving episodes. Values are test means.</span><span lang="zh">在 ≤ 4 和 6 个进化回合时都做过测试的任务。数值为测试均分。</span></p>
-      <div class="tbl-wrap"><table class="bt" id="beyond"></table></div>
+
+      <h3 style="margin:64px 0 4px;font-size:19px;letter-spacing:-.02em"><span lang="en">Rule-conforming Agent entries</span><span lang="zh">符合规则的 Agent 条目</span></h3>
+      <p class="cap" style="margin-top:0"><span lang="en">Each cell is Score / SR. Rank follows the leaderboard's average score. Entries marked * on the leaderboard are excluded.</span><span lang="zh">每格为 Score / SR。排名按榜单平均分。榜单上带 * 的条目不计入。</span></p>
+      <div class="controls" style="margin:18px 0 6px">
+        <div class="seg" id="u-dim"></div>
+      </div>
+      <div class="rank" id="u-rank"></div>
+      <div class="tbl-wrap" style="margin-top:28px"><table class="bt cmp" id="cmp-tbl"></table></div>
+      <p class="cap"><span lang="en">Base models differ (GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.2 Sol, GPT-6 Astra), so the comparison is between complete systems, not between harnesses on a fixed model. Among these entries, Uni Lite has the highest success rate overall and in Generalization, Precision and Long-Horizon; HERON-WorldRUA leads on average score and on Memory.</span><span lang="zh">各条目的基座模型不同（GPT-6.3 Astra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6 Astra），因此这是整套系统之间的比较，而不是在同一模型上比较不同的智能体框架。在这些条目中，Uni Lite 的总体成功率以及泛化、精度、长程三个维度的成功率最高；平均分和记忆维度由 HERON-WorldRUA 领先。</span></p>
+
+      <h3 style="margin:64px 0 4px;font-size:19px;letter-spacing:-.02em"><span lang="en">Per-task results</span><span lang="zh">逐任务成绩</span></h3>
+      <p class="cap" style="margin-top:0" id="task-cap"></p>
+      <div class="tbl-wrap"><table class="bt heat" id="task-tbl"></table></div>
+      <a class="more" href="https://robodojo-benchmark.com/leaderboard/rollouts/KnowinAgent?bench=sim" target="_blank" rel="noopener"><span lang="en">Watch the official rollouts of every task</span><span lang="zh">查看全部任务的官方回放</span> →</a>
     </div>
   </section>
 
-  <section class="section soft" id="method">
+  <section class="section" id="method">
     <div class="shell">
       <div class="reveal">
-        <div class="eyebrow"><span lang="en">Method</span><span lang="zh">方法</span></div>
-        <h2><span lang="en">The system beneath the model</span><span lang="zh">模型之下的系统</span></h2>
-        <p class="lead"><span lang="en">Five core techniques form a complete loop from perception and decision-making to execution and evolution.</span><span lang="zh">五项核心技术，构成从感知、决策、执行到进化的完整闭环。</span></p>
+        <div class="eyebrow"><span lang="en">How it works</span><span lang="zh">方法</span></div>
+        <h2><span lang="en">One agent, one SDK, every task</span><span lang="zh">同一个智能体、同一套 SDK，覆盖所有任务</span></h2>
+        <p class="lead"><span lang="en">The same prompts (<code class="k">principles.md</code>, <code class="k">test.md</code>, <code class="k">mode_hybrid.md</code>), SDK and configuration are used for all tasks. The only task text is the official Detail Description. Details are in the <a class="more" style="margin:0" href="https://github.com/Robo-Harness/KnowinAgent-for-RoboDojo" target="_blank" rel="noopener">code repository</a>.</span><span lang="zh">所有任务使用同一套 prompt（<code class="k">principles.md</code>、<code class="k">test.md</code>、<code class="k">mode_hybrid.md</code>）、SDK 和配置，唯一的任务文本是官方 Detail Description。细节见<a class="more" style="margin:0" href="https://github.com/Robo-Harness/KnowinAgent-for-RoboDojo" target="_blank" rel="noopener">代码仓库</a>。</span></p>
       </div>
-      <figure class="fig frame reveal"><a href="assets/img/overview.png" target="_blank" rel="noopener"><img src="assets/img/overview.png" alt="KnowinAgent-for-RoboDojo overview" loading="lazy"></a>
-        <figcaption><span lang="en"><b>Figure 2.</b> KnowinAgent-for-RoboDojo overview. (a) Testing: the task agent generates code from frozen task skills and a read-only shared library, while a local agent handles motion and observation through the robot runtime. (b) Evolving: practice runs are reviewed and frozen into the task skill used at test time.</span><span lang="zh"><b>图 2</b>　KnowinAgent-for-RoboDojo 系统总览。(a) 测试：任务智能体基于冻结的任务技能与只读共享库生成代码，局部智能体经机器人运行时完成运动与观测；(b) 进化：练习记录经复盘后冻结为测试所用的任务技能。</span></figcaption></figure>
+
+      <div class="flow reveal">
+        <div><div class="l"><span lang="en">Observe</span><span lang="zh">观测</span></div><p><span lang="en">Three RGB views (head, two wrists), joint and end-effector proprioception, the official Detail Description.</span><span lang="zh">三路 RGB（头部、左右腕）、关节与末端本体感知、官方 Detail Description。</span></p></div>
+        <div><div class="l"><span lang="en">Program</span><span lang="zh">编程</span></div><p><span lang="en">A fresh Codex CLI agent writes Python in an AST-restricted sandbox, calling the robot SDK.</span><span lang="zh">全新的 Codex CLI 智能体在 AST 受限沙箱中编写 Python，调用机器人 SDK。</span></p></div>
+        <div><div class="l"><span lang="en">Execute</span><span lang="zh">执行</span></div><p><span lang="en">End-effector targets go through ARX X5 inverse kinematics and are streamed as 1-step action chunks over the standard XPolicyLab WebSocket RPC.</span><span lang="zh">末端目标经 ARX X5 逆运动学转为关节指令，通过标准 XPolicyLab WebSocket RPC 每次发送 1 步动作块。</span></p></div>
+        <div><div class="l"><span lang="en">Check</span><span lang="zh">核验</span></div><p><span lang="en">Structured receipts after each motion; a final audit and optional visual critic before the episode ends.</span><span lang="zh">每次运动后返回结构化回执；结束前做终态核查，并可调用独立视觉评审。</span></p></div>
+      </div>
+
       <div class="matrix">
         <div class="mx-row reveal">
-          <h3><span class="no">1</span><span lang="en">Embodied Experience Self-Evolution</span><span lang="zh">具身经验自进化</span></h3>
-          <p><span lang="en">Distils transferable skills from interaction trajectories and constrains every knowledge update with execution evidence, achieving few-shot mastery and cross-layout generalization.</span><span lang="zh">从交互轨迹中归纳可迁移技能，以执行证据约束每一次知识更新，实现少样本掌握与跨布局泛化。</span></p>
-          <p class="o"><span lang="en">Median <b>2</b> evolving episodes · <b>11/12</b> random layouts reused</span><span lang="zh">进化回合中位数 <b>2</b> · <b>11/12</b> 随机布局直接复用</span></p>
+          <h3><span class="no">1</span><span lang="en">A fresh, isolated agent per episode</span><span lang="zh">每局一个全新、隔离的智能体</span></h3>
+          <p><span lang="en">Each episode starts a new Codex CLI agent in a read-only <code class="k">--internal</code> Docker container. Its only network route is an allowlisted proxy to the local model gateway. Nothing is remembered across episodes, and the agent never reads simulator depth, the step limit, internal counters, <code class="k">end_flag</code>, the seed, the layout, object states, reward or success.</span><span lang="zh">每局在只读的 <code class="k">--internal</code> Docker 容器中启动一个新的 Codex CLI 智能体，唯一可达的网络是经白名单代理到本机模型网关。局与局之间不保留任何记忆；智能体不读取仿真深度、步数上限、内部计数、<code class="k">end_flag</code>、seed、布局、物体状态、reward 或成功标志。</span></p>
+          <p class="o"><span lang="en">No task-name branches, no task skill packs, no local helper agent (<code class="k">agent.delegation=false</code>).</span><span lang="zh">没有按任务名的分支，没有任务技能包，也没有局部辅助智能体（<code class="k">agent.delegation=false</code>）。</span></p>
         </div>
         <div class="mx-row reveal">
-          <h3><span class="no">2</span><span lang="en">Active Perception with Metacognitive Decision-Making</span><span lang="zh">主动感知与元认知决策</span></h3>
-          <p><span lang="en">Task demands drive viewpoint selection, with hierarchical judgement between action-level correction and plan-level replanning.</span><span lang="zh">由任务需求驱动视角选择，在动作层修正与方案层重规划之间进行分层判断。</span></p>
-          <p class="o"><span lang="en"><b>Millimetre</b> offsets corrected on the spot</span><span lang="zh"><b>毫米级</b>偏差就地修正</span></p>
+          <h3><span class="no">2</span><span lang="en">Programs as actions, with structured receipts</span><span lang="zh">以程序为动作，并返回结构化回执</span></h3>
+          <p><span lang="en">The agent composes general SDK calls such as guarded and dither insertion, supported release (probe for support before opening the gripper), pivot pouring, planar pushing and rotation, handover and synchronized dual-arm motion. Waypoints are tracked in closed loop, and each motion returns a receipt (<code class="k">tracking_reached</code>, <code class="k">contact_stopped</code>, <code class="k">blocked</code>, <code class="k">dropped</code>, lag vector, resistance axis), so a program can tell a seated part from a stalled one.</span><span lang="zh">智能体组合调用通用 SDK 原语，例如带保护的插入与抖动插入、支撑后松爪（先下压探测支撑再张开夹爪）、绕支点倾倒、平面推动与旋转、双臂交接和双臂同步运动。路点在闭环中跟踪，每次运动返回回执（<code class="k">tracking_reached</code>、<code class="k">contact_stopped</code>、<code class="k">blocked</code>、<code class="k">dropped</code>、滞后向量、阻力方向），程序据此区分零件已经到位还是被卡住。</span></p>
+          <p class="o"><span lang="en">A capsule model of both arms is checked for collisions; while the model is thinking, a 1-tick joint-hold keepalive is sent.</span><span lang="zh">用胶囊体模型检查双臂碰撞；模型长时间思考时发送 1 个 tick 的关节保持指令。</span></p>
         </div>
         <div class="mx-row reveal">
-          <h3><span class="no">3</span><span lang="en">Metric-Grade Spatial Perception</span><span lang="zh">度量级空间感知</span></h3>
-          <p><span lang="en">Learned priors and multi-view geometric constraints are solved jointly and verified in closed loop by reprojection consistency, reaching sub-centimetre to millimetre localization.</span><span lang="zh">学习先验与多视几何约束联合求解，以重投影一致性闭环校验，实现亚厘米至毫米级定位。</span></p>
-          <p class="o"><span lang="en">Median error <b>8.3 mm</b> head camera · <b>0.4 mm</b> wrist</span><span lang="zh">定位误差中位数：头部 <b>8.3 mm</b> · 腕部 <b>0.4 mm</b></span></p>
+          <h3><span class="no">3</span><span lang="en">Calibrated multi-view geometry from RGB</span><span lang="zh">基于 RGB 的标定多视几何</span></h3>
+          <p><span lang="en">Unmodified SAM 3 (segmentation) and MoGe-3 (point maps) run as two local services, pinned by revision and SHA-256. On top of them: multi-view ZNCC epipolar matching with two-way reprojection consistency checks, URDF self-occlusion masks, table support-plane calibration, MoGe-3 scale calibration, and measurement tools that cost no simulation steps (<code class="k">triangulate</code>, <code class="k">measure_point_3d</code>, <code class="k">inspect_cavity</code>, <code class="k">outline_landmarks</code>).</span><span lang="zh">未改动的 SAM 3（分割）与 MoGe-3（点图）作为两个本地服务运行，按 revision 与 SHA-256 固定版本。在此之上做多视角 ZNCC 极线匹配并检查双向重投影一致性，使用 URDF 自遮挡掩码、桌面支撑面标定和 MoGe-3 尺度标定，并提供不消耗仿真步数的测量工具（<code class="k">triangulate</code>、<code class="k">measure_point_3d</code>、<code class="k">inspect_cavity</code>、<code class="k">outline_landmarks</code>）。</span></p>
+          <p class="o"><span lang="en">When the evaluator gives no calibration, static camera constants derived from the public RoboDojo configs and URDF are combined with a base calibration from proprioception at t=0 (disclosed in RoboDojo issue #102, Q9).</span><span lang="zh">评测端不提供标定时，使用由公开 RoboDojo 配置与 URDF 推出的静态相机常量，加上 t=0 时刻本体感知的基座标定（已在 RoboDojo issue #102 Q9 中披露）。</span></p>
         </div>
         <div class="mx-row reveal">
-          <h3><span class="no">4</span><span lang="en">Budget-Constrained Long-Horizon Planning</span><span lang="zh">预算约束下的长程规划</span></h3>
-          <p><span lang="en">Makes the physical interaction budget an explicit part of planning and, with bimanual parallel scheduling, carries long-horizon tasks through to completion.</span><span lang="zh">将物理交互预算显式纳入规划，结合双臂并行调度，保障长程任务的完整闭环。</span></p>
-          <p class="o"><span lang="en"><b>Every step</b> leaves room to finish the task</span><span lang="zh"><b>每一步</b>都留有完成任务的空间</span></p>
+          <h3><span class="no">4</span><span lang="en">Test-time inspection of official preview videos</span><span lang="zh">测试时查看官方预览视频</span></h3>
+          <p><span lang="en">If the official preview videos (<code class="k">RoboDojo-Benchmark/RoboDojo</code> on Hugging Face) are supplied, the agent can view key frames, wrist contact close-ups and the final state in its first turn. It may then write one episode-local, parameterized helper (<code class="k">synthesize_episode_skill</code>); hard-coded 3D coordinates are rejected by AST checks. The helper's source is kept in a host-side log and deleted at the end of the episode. No trajectory or state file is read, and demonstration trajectories are never copied, interpolated or transformed.</span><span lang="zh">如果提供了官方预览视频（Hugging Face 上的 <code class="k">RoboDojo-Benchmark/RoboDojo</code>），智能体可以在第一轮查看关键帧、腕部接触特写和终态画面，随后可以写一个仅用于本局、必须参数化的辅助函数（<code class="k">synthesize_episode_skill</code>），AST 检查会拒绝写死的 3D 坐标。函数源码记录在主机侧日志中，并在本局结束时删除。系统不读取轨迹或状态文件，也不复制、插值或变换示范轨迹。</span></p>
+          <p class="o"><span lang="en">The video length also gives a soft pace hint. It never blocks an action, and the evaluator's step limit is not read.</span><span lang="zh">视频时长还会转成一个软性的节奏参考，只作提示，不拦截任何动作，也不读取评测的步数上限。</span></p>
         </div>
         <div class="mx-row reveal">
-          <h3><span class="no">5</span><span lang="en">Counterfactual Review and Pre-Commit Verification</span><span lang="zh">反事实复盘与前置校验</span></h3>
-          <p><span lang="en">Attributes success to its causes and moves post-hoc corrections forward into pre-execution predictions, so irreversible actions succeed on the first attempt.</span><span lang="zh">对成功进行归因分析，将事后修正前移为事前预测，使不可逆操作在首次执行即可成立。</span></p>
-          <p class="o"><span lang="en">Pouring: <b>5/5</b> test episodes succeeded on both layouts</span><span lang="zh">倒水任务标准与随机布局均 <b>5/5</b> 局成功</span></p>
+          <h3><span class="no">5</span><span lang="en">Verification before finishing</span><span lang="zh">结束前核验</span></h3>
+          <p><span lang="en">Before ending, the agent lets the physics settle, puts the live views next to the preview's final frame, and re-checks every clause of the Detail Description. A pre-finish audit checks that the arms are back at their initial pose, the grippers are open and the scene is still. An independent visual critic (same model, new session, no tools, at most two calls per episode) may review the final scene.</span><span lang="zh">结束前，智能体先等待物理状态稳定，把实时画面与预览视频的终帧并排比对，并逐条核对 Detail Description。结束前审查会确认双臂已回到初始位姿、夹爪张开、场景静止。必要时可以调用独立视觉评审（同一模型、新会话、无工具，每局最多两次）检查最终场景。</span></p>
+          <p class="o"><code class="k">wait(ticks=5)</code> · <code class="k">compare_with_demo_goal()</code> · <code class="k">pre_finish_audit</code></p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="rollouts">
+  <section class="section soft" id="from-rsi">
     <div class="shell">
       <div class="reveal">
-        <div class="eyebrow"><span lang="en">Rollouts</span><span lang="zh">录像</span></div>
-        <h2><span lang="en">Every test episode, recorded end to end</span><span lang="zh">每一局测试，完整记录</span></h2>
-        <p class="lead"><span lang="en">Head-camera recordings of all 270 test episodes across 54 task variants. Hover to preview.</span><span lang="zh">54 个任务变体、全部 270 局测试的头部相机完整录像。悬停即可预览。</span></p>
+        <div class="eyebrow"><span lang="en">From RSI to Uni</span><span lang="zh">从 RSI 到 Uni</span></div>
+        <h2><span lang="en">Rebuilt for the 2026-11-14 Agent Track rules</span><span lang="zh">按 2026-11-14 的 Agent 赛道规则重新构建</span></h2>
+        <p class="lead"><span lang="en">The Agent Track rules published on 2026-11-14 prohibit task-specific skills, memories and procedures prepared before testing (§1, §2, §4) and prohibit iterating on feedback from RoboDojo layout replays (§3). The earlier RSI version relied on frozen per-task skills, so Uni Lite was written from scratch (a clean-room rewrite since v0.2). Its development data came from our own simulation platform and RoboTwin 2.0, and the development log states that no RoboDojo layout replays were used.</span><span lang="zh">2026-11-14 发布的 Agent 赛道规则禁止在测试前准备任务专属的技能、记忆和流程（§1、§2、§4），也禁止利用 RoboDojo 布局回放的反馈进行迭代（§3）。早期 RSI 版本依赖按任务冻结的技能，因此 Uni Lite 从头重写（自 v0.2 起为 clean-room 重写）。开发数据来自团队自有仿真平台和 RoboTwin 2.0，开发日志声明未使用 RoboDojo 布局回放。</span></p>
       </div>
-      <div class="tiles" id="tiles"></div>
-      <a class="more" href="showcase.html"><span lang="en">Browse all rollouts</span><span lang="zh">浏览全部录像</span> →</a>
+      <div class="tbl-wrap reveal" style="margin-top:32px">
+        <table class="bt">
+          <thead><tr><th></th><th class="wrap"><a href="rsi.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">RSI version (KARD)</a></th><th class="wrap">KnowinAgent-Uni Lite</th></tr></thead>
+          <tbody>
+            <tr><td class="tid"><span lang="en">Task-specific knowledge</span><span lang="zh">任务专属知识</span></td>
+              <td class="wrap"><span lang="en">One frozen skill per task variant, from practice episodes and review</span><span lang="zh">每个任务变体一份冻结技能，由练习回合和复盘得到</span></td>
+              <td class="wrap"><span lang="en">None carried in; anything task-specific is written inside the episode and discarded</span><span lang="zh">不带入任何任务专属内容；任务相关的代码在当局内编写，局末丢弃</span></td></tr>
+            <tr><td class="tid"><span lang="en">Local alignment agent</span><span lang="zh">局部对齐智能体</span></td>
+              <td class="wrap"><span lang="en">Yes</span><span lang="zh">有</span></td>
+              <td class="wrap"><span lang="en">No (<code class="k">agent.delegation=false</code>)</span><span lang="zh">无（<code class="k">agent.delegation=false</code>）</span></td></tr>
+            <tr><td class="tid"><span lang="en">Step budget</span><span lang="zh">步数预算</span></td>
+              <td class="wrap"><span lang="en">Step-budget planning</span><span lang="zh">按步数预算规划</span></td>
+              <td class="wrap"><span lang="en">Step limit not read; soft pace hint from preview video length</span><span lang="zh">不读取步数上限；只有由预览视频时长得到的软性节奏参考</span></td></tr>
+            <tr><td class="tid"><span lang="en">Depth model</span><span lang="zh">深度模型</span></td>
+              <td class="wrap"><span lang="en">In-house fine-tuned MoGe-2</span><span lang="zh">团队自行微调的 MoGe-2</span></td>
+              <td class="wrap"><span lang="en">Unmodified MoGe-3, with unmodified SAM 3</span><span lang="zh">未改动的 MoGe-3，配合未改动的 SAM 3</span></td></tr>
+            <tr><td class="tid"><span lang="en">Base model</span><span lang="zh">基座模型</span></td>
+              <td>GPT-6 Astra</td><td>GPT-6.3 Astra</td></tr>
+            <tr><td class="tid"><span lang="en">Evaluation</span><span lang="zh">评测</span></td>
+              <td class="wrap"><span lang="en">Team self-evaluation: 54 variants × 5 = 270 episodes, five dimensions including Open: 87.60 / 82.83% SR</span><span lang="zh">团队自测：54 个变体 × 5 局 = 270 局，五个维度（含 Open）：87.60 / 82.83% SR</span></td>
+              <td class="wrap"><span lang="en">Official leaderboard: 46 configurations × 50 = 2,300 episodes, four dimensions without Open: 85.45 / 83.69% SR</span><span lang="zh">官方榜单：46 个配置 × 50 局 = 2,300 局，四个维度（不含 Open）：85.45 / 83.69% SR</span></td></tr>
+            <tr><td class="tid"><span lang="en">Code</span><span lang="zh">代码</span></td>
+              <td><a class="more" style="margin:0" href="https://github.com/Robo-Harness/KnowinAgent-for-RoboDojo/tree/rsi" target="_blank" rel="noopener"><code class="k">rsi</code> branch</a></td>
+              <td><a class="more" style="margin:0" href="https://github.com/Robo-Harness/KnowinAgent-for-RoboDojo" target="_blank" rel="noopener"><code class="k">main</code> / <code class="k">uni-lite</code></a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap"><span lang="en"><b>The two sets of numbers are not directly comparable.</b> The evaluation protocol, number of episodes, dimensions (the RSI figure includes Open) and base model all differ.</span><span lang="zh"><b>两组数字不能直接比较。</b>评测协议、局数、维度（RSI 的成绩包含 Open）和基座模型都不同。</span></p>
+    </div>
+  </section>
+
+  <section class="section" id="post-leaderboard" style="padding:56px 0">
+    <div class="shell">
+      <details class="aside">
+        <summary><span><span lang="en">Post-leaderboard iteration (internal, not a submission)</span><span lang="zh">榜单后的内部迭代（非提交版本）</span></span></summary>
+        <div class="body">
+          <p lang="en">After the official result was published, we kept iterating (versions V1.1 to V1.5.4, 2026-12-17 to 2026-12-18) by running local RoboDojo layouts, analysing failed episodes and editing the SDK and the shared prompt. This breaks Agent Track rule §3, which forbids improving the harness or prompt from layout-replay feedback. The shared prompt <code class="k">principles.md</code> also gained task-specific procedures and values, which §4 does not count as general capability. This version is therefore not a conforming submission.</p>
+          <p lang="en">Frozen at V1.5.3, it scored 99.31 / 98.26% SR on 102 fresh local episodes (34 tasks × 3, on layouts not used in earlier local runs). This is an in-distribution upper bound for diagnosis only and cannot be compared with the leaderboard result. Some of the SDK additions are general (for example tool-point binding, continuous path moves and two-view visual servoing), but without ablations we cannot say how much of the change comes from them rather than from the task-specific prompt.</p>
+          <p lang="zh">官方成绩公布后，我们继续迭代了 V1.1 至 V1.5.4（2026-12-17 至 2026-12-18）：在本地 RoboDojo 布局上运行、分析失败局，并修改 SDK 和共享 prompt。这违反了 Agent 赛道规则 §3（禁止利用布局回放的反馈改进系统或 prompt）；共享 prompt <code class="k">principles.md</code> 中还加入了任务专属的流程和数值，按 §4 不算通用能力。因此这个版本不能作为合规提交。</p>
+          <p lang="zh">冻结的 V1.5.3 在 102 局新的本地测试中（34 个任务 × 3 局，布局未在此前的本地运行中使用过）取得 99.31 / 98.26% SR。这只是分布内的上界，用于诊断，不能与榜单成绩比较。新增的 SDK 功能中有一部分是通用的（例如工具工作点绑定、连续路点运动、两视角视觉伺服），但没有消融实验，无法区分改进来自这些通用功能还是任务专属的 prompt。</p>
+        </div>
+      </details>
     </div>
   </section>
 
   <section class="section soft" id="realworld">
     <div class="shell">
       <div class="reveal">
-        <div class="eyebrow"><span lang="en">Real-World</span><span lang="zh">真机部署</span></div>
-        <h2><span lang="en">Closed-loop execution on a physical dual-arm station</span><span lang="zh">双臂真机平台上的闭环执行</span></h2>
-        <p class="lead"><span lang="en">Physical counterparts of <span class="tid">arrange_largest_number</span> and <span class="tid">insert_tubes</span> on a dual-arm AgileX Piper station, synthesized online from live metric perception with zero demonstrations. Click a task to watch the full annotated video and closed-loop diagnostics.</span><span lang="zh">在物理双臂 AgileX Piper 桌面平台上，零示教在线完成 <span class="tid">arrange_largest_number</span> 与 <span class="tid">insert_tubes</span> 两项对应真机任务。点击卡片查看带画中画的完整录像与闭环纠错细节。</span></p>
+        <div class="eyebrow"><span lang="en">Real-World (RSI version)</span><span lang="zh">真机实验（RSI 版本）</span></div>
+        <h2><span lang="en">Physical experiments with the earlier RSI version</span><span lang="zh">早期 RSI 版本的真机实验</span></h2>
+        <p class="lead"><span lang="en">These experiments on a dual-arm AgileX Piper station were run with the RSI version (KARD), not with Uni Lite. They are kept here for reference; the details are on the archived real-world page.</span><span lang="zh">这些在双臂 AgileX Piper 平台上的实验由 RSI 版本（KARD）完成，不是 Uni Lite。此处保留作参考，详情见归档的真机页面。</span></p>
       </div>
-
       <div class="rw-grid">
         <a class="rw-card reveal" href="realworld.html#arrange_largest_number">
-          <img class="rw-gif" src="media/real/arrange_largest_number.gif" alt="Real-world arrange_largest_number preview" loading="lazy">
+          <img class="rw-gif" src="media/real/arrange_largest_number.gif" alt="Real-world arrange_largest_number, RSI version" loading="lazy">
           <div class="rw-body">
             <div class="rw-head">
               <h3>arrange_largest_number</h3>
-              <span class="rw-meta"><span lang="en">8, 9, 5 → 985 · 0 demos</span><span lang="zh">8, 9, 5 → 985 · 零示教</span></span>
+              <span class="rw-meta"><span lang="en">RSI version · AgileX Piper</span><span lang="zh">RSI 版本 · AgileX Piper</span></span>
             </div>
-            <p class="rw-desc"><span lang="en">Bimanual reachability allocation with wrist-view slip recovery, outer-lobe regrasp, and +43.9° → −2.5° yaw correction.</span><span lang="zh">双臂按可达性协同分配，结合腕部脱夹检出、外侧重抓与 +43.9° → −2.5° 偏航纠偏。</span></p>
-            <div class="rw-cta"><span lang="en">Full video &amp; diagnostics</span><span lang="zh">查看完整录像与诊断细节</span><span>→</span></div>
+            <div class="rw-cta"><span lang="en">Video and diagnostics (archived)</span><span lang="zh">录像与诊断（归档页面）</span><span>→</span></div>
           </div>
         </a>
-
         <a class="rw-card reveal" href="realworld.html#insert_tubes">
-          <img class="rw-gif" src="media/real/insert_tubes.gif" alt="Real-world insert_tubes preview" loading="lazy">
+          <img class="rw-gif" src="media/real/insert_tubes.gif" alt="Real-world insert_tubes, RSI version" loading="lazy">
           <div class="rw-body">
             <div class="rw-head">
               <h3>insert_tubes</h3>
-              <span class="rw-meta"><span lang="en">Transparent tube · 0 demos</span><span lang="zh">透明试管 · 零示教</span></span>
+              <span class="rw-meta"><span lang="en">RSI version · AgileX Piper</span><span lang="zh">RSI 版本 · AgileX Piper</span></span>
             </div>
-            <p class="rw-desc"><span lang="en">Handles refractive depth failure via blue-cap grasping, two-view ray-gap gating (11.3 → 2.9 mm), and bounded socket shifts.</span><span lang="zh">应对透明材质深度失效，通过蓝盖抓握、双视射线门控（11.3 → 2.9 mm）与受限入孔微调完成插管。</span></p>
-            <div class="rw-cta"><span lang="en">Full video &amp; diagnostics</span><span lang="zh">查看完整录像与诊断细节</span><span>→</span></div>
+            <div class="rw-cta"><span lang="en">Video and diagnostics (archived)</span><span lang="zh">录像与诊断（归档页面）</span><span>→</span></div>
           </div>
         </a>
       </div>
+    </div>
+  </section>
 
-      <a class="more" href="realworld.html"><span lang="en">Full real-world videos &amp; diagnostics</span><span lang="zh">查看完整真机录像与闭环分析</span> →</a>
+  <section class="section" id="cite">
+    <div class="narrow">
+      <div class="eyebrow"><span lang="en">Links and citation</span><span lang="zh">链接与引用</span></div>
+      <ul class="linklist">
+        <li><a href="https://github.com/Robo-Harness/KnowinAgent-for-RoboDojo" target="_blank" rel="noopener"><span lang="en">Code (main = Uni Lite)</span><span lang="zh">代码（main = Uni Lite）</span></a></li>
+        <li><a href="https://github.com/Robo-Harness/KnowinAgent-for-RoboDojo/tree/rsi" target="_blank" rel="noopener"><span lang="en">Code (rsi branch)</span><span lang="zh">代码（rsi 分支）</span></a></li>
+        <li><a href="https://github.com/XPolicyLab/XPolicyLab/pull/222" target="_blank" rel="noopener">XPolicyLab PR #222</a></li>
+        <li><a href="https://robodojo-benchmark.com/leaderboard" target="_blank" rel="noopener"><span lang="en">Official leaderboard</span><span lang="zh">官方榜单</span></a></li>
+        <li><a href="https://robodojo-benchmark.com/leaderboard/rollouts/KnowinAgent?bench=sim" target="_blank" rel="noopener"><span lang="en">Official rollouts</span><span lang="zh">官方回放</span></a></li>
+        <li><a href="https://robodojo-benchmark.com/leaderboard/agent-rule" target="_blank" rel="noopener"><span lang="en">Agent Track rules</span><span lang="zh">Agent 赛道规则</span></a></li>
+        <li><a href="rsi.html"><span lang="en">RSI version pages</span><span lang="zh">RSI 版本页面</span></a></li>
+      </ul>
+      <p class="cap" style="margin-top:22px"><span lang="en">If you use this work, please cite the technical report (arXiv:2612.01893, which describes the RSI version; Uni edition in preparation):</span><span lang="zh">如果使用本工作，请引用技术报告（arXiv:2612.01893，内容为 RSI 版本；Uni 版正在准备中）：</span></p>
+<pre class="bib">@misc{zhang2026knowinagentforrobodojo,
+  title         = {KnowinAgent-for-RoboDojo Technical Report},
+  author        = {Chunyang Zhang and Chenxu Wang and Yehang Zhang and Haojian Huang and Wenqian Li and Dan Qiao and Zhenqiu Zhou and Ruize Gao and Binghui Xie and Peiran Dong and Yingjie Xu and Leyi Wu and Bohan Zhou and Shiyuan Deng and Haozhi Wang and Han Yang and Chunchun Yang and Yangkai Wei and Tianyi Zhang and Kaiwen Zhou and Zexi Li and Yinchuan Li},
+  year          = {2026},
+  eprint        = {2612.01893},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  doi           = {10.48550/arXiv.2612.01893},
+  url           = {https://arxiv.org/abs/2612.01893}
+}</pre>
     </div>
   </section>
 
   <script src="assets/js/k.js"></script>
-  <script src="assets/js/p-home.js"></script>
+  <script src="assets/js/p-uni.js"></script>
 </body>
 </html>

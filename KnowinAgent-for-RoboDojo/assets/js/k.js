@@ -8,12 +8,21 @@
   root.dataset.lang = lang;
   root.lang = lang === "zh" ? "zh-CN" : "en";
 
-  const PAGES = [
+  // index.html is the Uni Lite homepage (body[data-site="uni"]); every other page is the archived RSI version.
+  const UNI = document.body.dataset.site === "uni";
+  const PAGES = UNI ? [
     ["index.html", "Overview", "概览"],
+    ["#results", "Results", "结果"],
+    ["#method", "Method", "方法"],
+    ["#realworld", "Real-World", "真机"],
+    ["rsi.html", "RSI version", "RSI 版本"],
+  ] : [
+    ["rsi.html", "RSI Overview", "RSI 概览"],
     ["leaderboard.html", "Leaderboard", "榜单"],
     ["results.html", "Per-task", "逐任务"],
     ["showcase.html", "Rollouts", "录像"],
     ["realworld.html", "Real-World", "真机"],
+    ["index.html", "Uni Lite (current)", "Uni Lite（当前版本）"],
   ];
   const link = ([h, en, zh]) => `<a href="${h}" class="${h === here ? "on" : ""}">${both(en, zh)}</a>`;
   const here = location.pathname.split("/").pop() || "index.html";
@@ -21,12 +30,15 @@
   const EVALNOTE = both(
     "Scores on this page are the team's own RoboDojo simulation results, each task variant tested on 5 randomly selected layouts. Leaderboard comparisons use the public RoboDojo leaderboard snapshot of November 3, 2026. These are not official results and are for reference only.",
     "本页成绩为团队在 RoboDojo 仿真环境中的自测结果，每个任务变体随机选取 5 个布局测试；榜单对照采用 2026 年 11 月 3 日的 RoboDojo 公开榜单快照。以上结果并非官方成绩，仅供参考。");
+  const UNINOTE = both(
+    "Results on this page are from the official RoboDojo-Agent leaderboard (Separate mode, Seed 3, listed on 2026-12-17): 46 task configurations × 50 episodes, averaged over four dimensions without Open. Ranks count rule-conforming Agent entries only, and entries use different base models. The archived RSI pages report the team's own evaluation of an earlier version.",
+    "本页成绩来自 RoboDojo-Agent 官方榜单（Separate 模式，Seed 3，2026-12-17 上榜）：46 个任务配置 × 每个 50 局，按四个维度等权平均，不含 Open。排名只统计符合规则的 Agent 条目，各条目的基座模型不同。RSI 归档页面中的成绩是团队对早期版本的自测。");
   document.querySelectorAll("[data-evalnote]").forEach((el) => (el.innerHTML = EVALNOTE));
 
   const top = document.createElement("header");
   top.className = "top";
   top.innerHTML = `<div class="shell">
-      <a class="logo" href="index.html"><img src="assets/img/favicon.svg" alt="">KnowinAgent-for-RoboDojo</a>
+      <a class="logo" href="index.html"><img src="assets/img/favicon.svg" alt="">KnowinAgent-for-RoboDojo${UNI ? "" : '<span class="badge">RSI</span>'}</a>
       <nav class="links">${PAGES.map(link).join("")}</nav>
       <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="zh">中文</button></div>
       <button class="menu" aria-label="Menu">${both("Menu", "菜单")}</button>
@@ -39,7 +51,7 @@
   foot.innerHTML = `<div class="shell">
       <div><b style="color:var(--ink)">KnowinAgent-for-RoboDojo</b> · Knowin · 2026</div>
       <nav>${PAGES.map(link).join("")}</nav>
-      <div class="fine">${EVALNOTE}</div>
+      <div class="fine">${UNI ? UNINOTE : EVALNOTE}</div>
     </div>`;
   document.body.append(foot);
 
