@@ -10,6 +10,10 @@
   <link rel="stylesheet" href="assets/css/knowin.css">
 </head>
 <body>
+  <div class="vbanner" role="note"><div class="shell">
+    <span lang="en"><b>Archived: RSI version.</b> This page documents the earlier RSI version of KnowinAgent-for-RoboDojo, which loads a frozen skill for each task variant. Its scores are the team's own evaluation, not official leaderboard results, and it predates the RoboDojo Agent Track rules of 2026-11-14. <a href="index.html">Current system: KnowinAgent-Uni Lite →</a> · <a href="https://github.com/Robo-Harness/KnowinAgent-for-RoboDojo/tree/rsi" target="_blank" rel="noopener">Code: rsi branch</a></span>
+    <span lang="zh"><b>归档：RSI 版本。</b>本页介绍 KnowinAgent-for-RoboDojo 早期的 RSI 版本，它为每个任务变体加载一份冻结技能。页面中的成绩是团队自测，不是官方榜单成绩；该版本早于 2026-11-14 发布的 RoboDojo Agent 赛道规则。<a href="index.html">当前系统：KnowinAgent-Uni Lite →</a> · <a href="https://github.com/Robo-Harness/KnowinAgent-for-RoboDojo/tree/rsi" target="_blank" rel="noopener">代码：rsi 分支</a></span>
+  </div></div>
   <section class="phead">
     <div class="shell">
       <div class="eyebrow">Real-World · Dual-Arm AgileX Piper</div>
@@ -93,7 +97,7 @@
         <figcaption><span lang="en"><b>Figure 2.</b> Closed-loop active perception and online self-correction during physical execution. (a) <span class="tid">arrange_largest_number</span>: left-wrist RGB detects a slipped narrow-waist pinch and switches to an outer-lobe grasp, then head-view geometry catches a +43.9° yaw skew near the 45° readability bound and straightens it to −2.5°. (b) <span class="tid">insert_tubes</span>: calibrated two-view triangulation detects an 11.4 mm eccentric contact at the socket mouth, lifts to re-triangulate (11.2 → 7.7 mm), and guides axial seating.</span><span lang="zh"><b>图 2</b>　真机执行中的主动感知与在线闭环自纠错。(a) <span class="tid">arrange_largest_number</span>：左腕 RGB 检出窄腰脱夹并切换外侧抓握，随后头部视角检出接近 45° 阈值的 +43.9° 偏航角并重抓校正至 −2.5°；(b) <span class="tid">insert_tubes</span>：双目标定三角测量在孔口检出 11.4 mm 偏心接触，抬升重测（11.2 → 7.7 mm）并经受限微调完成轴向入孔。</span></figcaption></figure>
 
       <p class="evalnote"><span lang="en">Hardware setup: dual-arm AgileX Piper with two fixed calibrated cameras and two wrist RGB cameras. Execution runs under workspace safety bounds without live score feedback or mid-episode resets; videos accelerate transit segments and slow down during closed-loop recovery events.</span><span lang="zh">硬件配置：双臂 AgileX Piper，配备两台标定固定视角相机与两台腕部 RGB 相机。全过程在工作空间安全约束下运行，无实时分数反馈与中途人工复位；视频在常规搬运阶段加速，在闭环纠错阶段放慢展示。</span></p>
-      <a class="more" href="index.html">← <span lang="en">Back to overview</span><span lang="zh">返回概览</span></a>
+      <a class="more" href="rsi.html">← <span lang="en">Back to the RSI overview</span><span lang="zh">返回 RSI 版本概览</span></a>
     </div>
   </section>
 
