@@ -6,7 +6,7 @@
   <title>KnowinAgent-Uni Lite: One Task-Agnostic Agent Harness for Every RoboDojo Task</title>
   <meta name="title-en" content="KnowinAgent-Uni Lite: One Task-Agnostic Agent Harness for Every RoboDojo Task">
   <meta name="title-zh" content="KnowinAgent-Uni Lite：一套与任务无关的智能体系统，覆盖全部 RoboDojo 任务">
-  <meta name="description" content="KnowinAgent-Uni Lite runs every RoboDojo task with the same prompts, robot SDK and configuration. Official RoboDojo-Agent leaderboard (Separate mode, Open excluded, 2026-12-17): 85.45 score and 83.69% success rate over 2,300 episodes, first by success rate among rule-conforming Agent entries.">
+  <meta name="description" content="KnowinAgent-Uni Lite runs every RoboDojo task with the same prompts, robot SDK and configuration. Official RoboDojo-Agent leaderboard (Separate mode, Open excluded, 2026-12-17): 85.45 score and 83.69% success rate over 1,700 episodes, first by success rate among rule-conforming Agent entries.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/knowin.css">
 </head>
@@ -29,7 +29,7 @@
       <div class="figures">
         <div><div class="v">83.69<small>%</small></div><div class="k"><span lang="en">success rate; first among rule-conforming Agent entries</span><span lang="zh">成功率，在符合规则的 Agent 条目中排第一</span></div></div>
         <div><div class="v">85.45</div><div class="k"><span lang="en">average score; second, behind HERON-WorldRUA (85.87)</span><span lang="zh">平均分，排第二，HERON-WorldRUA 为 85.87</span></div></div>
-        <div><div class="v">2,300</div><div class="k"><span lang="en">official episodes: 46 task configurations × 50</span><span lang="zh">官方评测局数：46 个任务配置 × 每个 50 局</span></div></div>
+        <div><div class="v">1,700</div><div class="k"><span lang="en">official episodes: 34 tasks × 50</span><span lang="zh">官方评测局数：34 个任务 × 每个 50 局</span></div></div>
         <div><div class="v">34</div><div class="k"><span lang="en">tasks run with the same prompts, SDK and configuration</span><span lang="zh">个任务共用同一套 prompt、SDK 与配置</span></div></div>
       </div>
       <p class="evalnote"><span lang="en">RoboDojo-Agent leaderboard, Separate mode, Seed 3. The average is the equal-weight mean of Generalization, Precision, Long-Horizon and Memory; Open is not included. Ranks count rule-conforming entries only, and the entries use different base models.</span><span lang="zh">RoboDojo-Agent 榜单，Separate 模式，Seed 3。平均分为泛化、精度、长程、记忆四个维度的等权平均，不含 Open。排名只统计符合规则的条目，各条目的基座模型不同。</span></p>
@@ -41,10 +41,10 @@
       <div class="eyebrow"><span lang="en">Abstract</span><span lang="zh">摘要</span></div>
       <h2><span lang="en">Everything task-specific is worked out inside the episode</span><span lang="zh">任务相关的内容都在当局内生成</span></h2>
       <p lang="en">KnowinAgent-Uni Lite runs every RoboDojo task with the same prompts, robot SDK and configuration. It has no per-task skills and no task-name branches, and it carries no memory from one episode to the next. Each episode starts a fresh coding agent (GPT-6.3 Astra, reasoning xhigh, through Codex CLI) in a sandboxed container. The agent reads the official Detail Description of the task, sees three RGB cameras and the robot's proprioception, and controls both arms by writing short Python programs against a general robot SDK. When the official preview videos are provided, it can inspect them and write a helper for the current episode; that helper is deleted when the episode ends.</p>
-      <p lang="en">On the official RoboDojo-Agent leaderboard (Separate mode, Seed 3; 34 base tasks plus 12 randomized cluttered variants, 50 episodes each, 2,300 episodes in total), Uni Lite scores <b>85.45</b> with an <b>83.69%</b> success rate, averaged over four dimensions without Open. Among rule-conforming Agent entries on 2026-12-17, this is the highest success rate and the second-highest average score, behind HERON-WorldRUA (85.87). The entries use different base models.</p>
+      <p lang="en">On the official RoboDojo-Agent leaderboard (Separate mode, Seed 3; 34 tasks × 50 episodes = 1,700 episodes, where each of the 12 Generalization tasks splits into 25 standard and 25 randomized cluttered episodes), Uni Lite scores <b>85.45</b> with an <b>83.69%</b> success rate, averaged over four dimensions without Open. Among rule-conforming Agent entries on 2026-12-17, this is the highest success rate and the second-highest average score, behind HERON-WorldRUA (85.87). The entries use different base models.</p>
       <p lang="en">Some limits should be stated plainly. The agent reads the official preview videos, so this is not a zero-demonstration system. The code submission, XPolicyLab PR #222, is still open. Several tasks remain weak, for example play_Xylophone (10.00) and fill_egg_holder (23.10). No network was trained or fine-tuned, and we have no ablation under the official protocol, so we do not attribute the result to individual modules.</p>
       <p lang="zh">KnowinAgent-Uni Lite 用同一套 prompt、机器人 SDK 和配置运行 RoboDojo 的全部任务。它没有按任务准备的技能，代码里也没有按任务名分支，局与局之间不保留记忆。每一局都会在沙箱容器中启动一个全新的编程智能体（GPT-6.3 Astra，reasoning xhigh，经 Codex CLI 运行）。智能体读取官方给出的任务详细描述（Detail Description），看到三路 RGB 相机画面和机器人本体感知，通过编写简短的 Python 程序调用通用机器人 SDK 来控制双臂。如果提供了官方预览视频，它可以查看视频，并为当前这一局写一个辅助函数；该函数在本局结束时删除。</p>
-      <p lang="zh">在 RoboDojo-Agent 官方榜单上（Separate 模式，Seed 3；34 个基础任务加 12 个随机杂乱布局变体，每个 50 局，共 2,300 局），Uni Lite 取得 <b>85.45</b> 分、<b>83.69%</b> 成功率（四个维度平均，不含 Open）。在 2026-12-17 符合规则的 Agent 条目中，成功率最高，平均分第二，第一为 HERON-WorldRUA（85.87）。各条目使用的基座模型不同。</p>
+      <p lang="zh">在 RoboDojo-Agent 官方榜单上（Separate 模式，Seed 3；34 个任务 × 每个 50 局 = 1,700 局，其中 12 个泛化任务各为标准布局 25 局 + 随机杂乱布局 25 局），Uni Lite 取得 <b>85.45</b> 分、<b>83.69%</b> 成功率（四个维度平均，不含 Open）。在 2026-12-17 符合规则的 Agent 条目中，成功率最高，平均分第二，第一为 HERON-WorldRUA（85.87）。各条目使用的基座模型不同。</p>
       <p lang="zh">有几点需要说明：智能体会查看官方预览视频，因此不是“零演示”系统；代码提交 XPolicyLab PR #222 目前仍处于未合并状态；部分任务仍明显偏弱，例如 play_Xylophone（10.00）和 fill_egg_holder（23.10）。系统没有训练或微调任何网络；我们也没有在官方协议下做消融实验，所以不把成绩归因到单个模块。</p>
     </div>
   </section>
@@ -54,7 +54,7 @@
       <div class="reveal">
         <div class="eyebrow"><span lang="en">Official results</span><span lang="zh">官方成绩</span></div>
         <h2><span lang="en">RoboDojo-Agent leaderboard, 2026-12-17</span><span lang="zh">RoboDojo-Agent 官方榜单，2026-12-17</span></h2>
-        <p class="lead"><span lang="en">Seed 3, 46 task configurations (34 base tasks and 12 <code class="k">_random</code> cluttered variants), 50 episodes each. Each Generalization task combines 25 standard and 25 randomized episodes. All numbers below are the evaluator's, as listed on the <a class="more" style="margin:0" href="https://robodojo-benchmark.com/leaderboard" target="_blank" rel="noopener">official leaderboard</a>.</span><span lang="zh">Seed 3，46 个任务配置（34 个基础任务与 12 个 <code class="k">_random</code> 随机杂乱变体），每个 50 局。每个泛化任务由标准布局与随机布局各 25 局合并。以下数字均为官方评测结果，见<a class="more" style="margin:0" href="https://robodojo-benchmark.com/leaderboard" target="_blank" rel="noopener">官方榜单</a>。</span></p>
+        <p class="lead"><span lang="en">Seed 3, 34 tasks × 50 episodes = 1,700 episodes. Each Generalization task combines 25 standard and 25 randomized cluttered (<code class="k">_random</code>) episodes, so the run covers 46 task configurations. All numbers below are the evaluator's, as listed on the <a class="more" style="margin:0" href="https://robodojo-benchmark.com/leaderboard" target="_blank" rel="noopener">official leaderboard</a>.</span><span lang="zh">Seed 3，34 个任务 × 每个 50 局 = 1,700 局。每个泛化任务由标准布局 25 局与随机杂乱布局（<code class="k">_random</code>）25 局合并，共 46 个任务配置。以下数字均为官方评测结果，见<a class="more" style="margin:0" href="https://robodojo-benchmark.com/leaderboard" target="_blank" rel="noopener">官方榜单</a>。</span></p>
       </div>
 
       <div class="grid2" style="margin-top:36px">
@@ -161,7 +161,7 @@
               <td>GPT-6 Astra</td><td>GPT-6.3 Astra</td></tr>
             <tr><td class="tid"><span lang="en">Evaluation</span><span lang="zh">评测</span></td>
               <td class="wrap"><span lang="en">Team self-evaluation: 54 variants × 5 = 270 episodes, five dimensions including Open: 87.60 / 82.83% SR</span><span lang="zh">团队自测：54 个变体 × 5 局 = 270 局，五个维度（含 Open）：87.60 / 82.83% SR</span></td>
-              <td class="wrap"><span lang="en">Official leaderboard: 46 configurations × 50 = 2,300 episodes, four dimensions without Open: 85.45 / 83.69% SR</span><span lang="zh">官方榜单：46 个配置 × 50 局 = 2,300 局，四个维度（不含 Open）：85.45 / 83.69% SR</span></td></tr>
+              <td class="wrap"><span lang="en">Official leaderboard: 34 tasks × 50 = 1,700 episodes, four dimensions without Open: 85.45 / 83.69% SR</span><span lang="zh">官方榜单：34 个任务 × 50 局 = 1,700 局，四个维度（不含 Open）：85.45 / 83.69% SR</span></td></tr>
             <tr><td class="tid"><span lang="en">Code</span><span lang="zh">代码</span></td>
               <td><a class="more" style="margin:0" href="https://github.com/Robo-Harness/KnowinAgent-for-RoboDojo/tree/rsi" target="_blank" rel="noopener"><code class="k">rsi</code> branch</a></td>
               <td><a class="more" style="margin:0" href="https://github.com/Robo-Harness/KnowinAgent-for-RoboDojo" target="_blank" rel="noopener"><code class="k">main</code> / <code class="k">uni-lite</code></a></td></tr>

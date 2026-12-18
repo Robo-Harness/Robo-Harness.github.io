@@ -31,8 +31,8 @@
     "Scores on this page are the team's own RoboDojo simulation results, each task variant tested on 5 randomly selected layouts. Leaderboard comparisons use the public RoboDojo leaderboard snapshot of November 3, 2026. These are not official results and are for reference only.",
     "本页成绩为团队在 RoboDojo 仿真环境中的自测结果，每个任务变体随机选取 5 个布局测试；榜单对照采用 2026 年 11 月 3 日的 RoboDojo 公开榜单快照。以上结果并非官方成绩，仅供参考。");
   const UNINOTE = both(
-    "Results on this page are from the official RoboDojo-Agent leaderboard (Separate mode, Seed 3, listed on 2026-12-17): 46 task configurations × 50 episodes, averaged over four dimensions without Open. Ranks count rule-conforming Agent entries only, and entries use different base models. The archived RSI pages report the team's own evaluation of an earlier version.",
-    "本页成绩来自 RoboDojo-Agent 官方榜单（Separate 模式，Seed 3，2026-12-17 上榜）：46 个任务配置 × 每个 50 局，按四个维度等权平均，不含 Open。排名只统计符合规则的 Agent 条目，各条目的基座模型不同。RSI 归档页面中的成绩是团队对早期版本的自测。");
+    "Results on this page are from the official RoboDojo-Agent leaderboard (Separate mode, Seed 3, listed on 2026-12-17): 34 tasks × 50 episodes = 1,700 episodes, averaged over four dimensions without Open. Ranks count rule-conforming Agent entries only, and entries use different base models. The archived RSI pages report the team's own evaluation of an earlier version.",
+    "本页成绩来自 RoboDojo-Agent 官方榜单（Separate 模式，Seed 3，2026-12-17 上榜）：34 个任务 × 每个 50 局 = 1,700 局，按四个维度等权平均，不含 Open。排名只统计符合规则的 Agent 条目，各条目的基座模型不同。RSI 归档页面中的成绩是团队对早期版本的自测。");
   document.querySelectorAll("[data-evalnote]").forEach((el) => (el.innerHTML = EVALNOTE));
 
   const top = document.createElement("header");
