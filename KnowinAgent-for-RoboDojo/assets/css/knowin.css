@@ -479,14 +479,12 @@ code.k { font: .88em var(--mono); background: var(--soft); padding: 1px 5px; bor
   .ovfig .ov-scroll { padding: 14px; }
 }
 
-/* Per-dimension radar breakdowns & synced ranking header */
+/* Unified 4D radar axis emphasis & synced ranking header */
 .radar-head, .rank-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; padding-bottom: 10px; margin-bottom: 8px; border-bottom: 1px solid var(--rule-2); }
 .radar-head strong, .rank-head strong { font-size: 14px; font-weight: 640; color: var(--ink); letter-spacing: -.01em; }
 .radar-head span, .rank-head span { font-size: 12.5px; color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
-.radar .ax-task { font-size: 11.5px; font-weight: 580; fill: var(--ink); letter-spacing: -.01em; }
-.radar .axv-task { font-size: 11px; font-weight: 600; fill: var(--accent); font-variant-numeric: tabular-nums; }
-.radar .bar-lbl { font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--page); stroke-width: 3.5px; stroke-linejoin: round; }
-.radar .ref-ring { transition: opacity .25s; }
-.radar.hl .ref-ring:not(.hot) { opacity: .15; }
+.radar.ready .poly { animation: none; }
+.radar .ax-hit { cursor: pointer; transition: opacity .22s ease; }
+.radar .ax-hit:hover .ax { fill: var(--accent); }
 .radar-legend button i.dash { background: none !important; border-top: 2.5px dashed currentColor; height: 0; border-radius: 0; }
 .radar-legend button.me i.dash { border-top-color: var(--accent); }

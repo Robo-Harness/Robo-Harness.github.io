@@ -25,11 +25,10 @@
   const color = new Map(othersAll.map((e, i) => [e.solution, styleOf(e.solution, i).c]));
   color.set(me.solution, styleOf(me.solution).c);
 
-  // Separate visibility sets for Overall polygon view vs. per-dimension reference rings
+  // Visibility set for the 5 Agent entries on the unified 4D radar
   const shown = new Set(D.entries.map((e) => e.solution));
-  const shownRefs = new Set(["HERON-WorldRUA", "SOLVE-Base", "GPT-6 Astra"].filter((s) => othersAll.some((e) => e.solution === s)));
-  let showStd = true;
   let hot = null;
+  let radarReady = false;
 
   const dimMetaOf = (id) => DIMS.find(([k]) => k === id) || DIMS[0];
 
@@ -75,38 +74,120 @@
     });
   }
 
-  function renderOverallRadar() {
-    const W = 500, H = 404, cx = W / 2, cy = 204, Rad = 134, n = AXES.length;
+  function drawRadar() {
+    const W = 520, H = 424, cx = 260, cy = 212, Rad = 132, n = AXES.length;
     const ang = (i) => -Math.PI / 2 + (i * 2 * Math.PI) / n;
-    const at = (i, v) => [cx + Rad * (v / 100) * Math.cos(ang(i)), cy + Rad * (v / 100) * Math.sin(ang(i))];
+    const at = (i, v) => [cx + Rad * (Math.max(0, v) / 100) * Math.cos(ang(i)), cy + Rad * (Math.max(0, v) / 100) * Math.sin(ang(i))];
     const pts = (arr) => arr.map((p) => p.map((x) => x.toFixed(1)).join(",")).join(" ");
     const val = (e, k) => e[k][I[state.metric]];
+
+    const focusIdx = AXES.findIndex(([k]) => k === state.dim);
+    const hasFocus = focusIdx >= 0;
+
+    // Background grid diamonds & faint spokes
+    const grid = [20, 40, 60, 80, 100].map((v) => `<polygon class="ring${v === 100 ? " outer" : " dash"}" points="${pts(AXES.map((_, i) => at(i, v)))}"/>`).join("")
+      + AXES.map(([k], i) => {
+        const [x, y] = at(i, 100);
+        return `<line class="spoke" x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${hasFocus && i !== focusIdx ? "#e8e4db" : "#e3dfd6"}" stroke-width="1"/>`;
+      }).join("");
+
+    // Soft warm glow band behind the selected spoke (sits beneath polygons)
+    let focusHalo = "";
+    let xf = 0, yf = 0;
+    if (hasFocus) {
+      [xf, yf] = at(focusIdx, 104);
+      focusHalo = `<line x1="${cx}" y1="${cy}" x2="${xf.toFixed(1)}" y2="${yf.toFixed(1)}" stroke="#eadfcd" stroke-width="11" stroke-linecap="round" opacity="0.88"/>`;
+    }
+
     const poly = (e, idx = 0) => {
       const st = styleOf(e.solution, idx), c = st.c, mine = !!e.me;
       const p = AXES.map(([k], i) => at(i, val(e, k)));
       const tip = `${K.esc(e.solution)}: ${AXES.map(([k, en, zh]) => `${K.L(en, zh)} ${fmt(val(e, k))}`).join(" · ")}`;
       const dashAttr = st.dash ? ` stroke-dasharray="${st.dash}"` : "";
+      const fillOp = hasFocus ? (mine ? 0.11 : 0.025) : (mine ? 0.17 : 0.045);
+      const strokeOp = hasFocus ? (mine ? 0.72 : 0.45) : 1;
+      const vCircles = p.map(([x, y], i) => {
+        const vOp = hasFocus && i !== focusIdx ? ` opacity="0.38"` : (hasFocus ? ` opacity="0"` : "");
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${mine ? 3.8 : 2.5}" fill="${mine ? "#fff" : c}" stroke="${c}" stroke-width="${mine ? 2.1 : 0}"${vOp}/>`;
+      }).join("");
       return `<g class="poly${mine ? " me" : ""}${hot === e.solution ? " hot" : ""}" data-m="${K.esc(e.solution)}" style="transform-origin:${cx}px ${cy}px"><title>${tip}</title>
-        <polygon points="${pts(p)}" fill="${c}" fill-opacity="${mine ? 0.17 : 0.045}" stroke="${c}" stroke-width="${st.w}" stroke-linejoin="round"${dashAttr}/>
-        ${p.map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${mine ? 3.8 : 2.5}" fill="${mine ? "#fff" : c}" stroke="${c}" stroke-width="${mine ? 2.1 : 0}"/>`).join("")}</g>`;
+        <polygon points="${pts(p)}" fill="${c}" fill-opacity="${fillOp}" stroke="${c}" stroke-opacity="${strokeOp}" stroke-width="${st.w}" stroke-linejoin="round"${dashAttr}/>
+        ${vCircles}</g>`;
     };
-    const grid = [20, 40, 60, 80, 100].map((v) => `<polygon class="ring${v === 100 ? " outer" : " dash"}" points="${pts(AXES.map((_, i) => at(i, v)))}"/>`).join("")
-      + AXES.map(([k], i) => { const [x, y] = at(i, 100); return `<line class="spoke" x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`; }).join("");
-    const ticks = [20, 40, 60, 80, 100].map((v) => `<text class="tick" x="${cx + 4}" y="${(cy - Rad * v / 100 - 3).toFixed(1)}">${v}</text>`).join("");
+
+    const ticks = [20, 40, 60, 80, 100].map((v) =>
+      `<text class="tick" x="${cx + 4}" y="${(cy - Rad * v / 100 - 3).toFixed(1)}" opacity="${hasFocus && focusIdx === 0 ? 0.4 : 1}">${v}</text>`
+    ).join("");
+
+    // Foreground emphasized spoke & crisp enlarged markers along the focused dimension
+    let focusTop = "";
+    if (hasFocus) {
+      const [fk, fEn, fZh] = AXES[focusIdx];
+      const activeOthers = othersAll.filter((e) => shown.has(e.solution));
+      const otherDots = activeOthers.map((e, i) => {
+        const [px, py] = at(focusIdx, val(e, fk));
+        const st = styleOf(e.solution, i);
+        const op = hot && hot !== e.solution ? ` opacity="0.22"` : "";
+        return `<g class="poly${hot === e.solution ? " hot" : ""}" data-m="${K.esc(e.solution)}"${op}><title>${K.esc(e.solution)} · ${K.L(fEn, fZh)}: ${fmt(val(e, fk))}</title>
+          <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="${st.c}" stroke="#fff" stroke-width="1.6"/></g>`;
+      }).join("");
+      const [mx, my] = at(focusIdx, val(me, fk));
+      const meOp = hot && hot !== me.solution ? ` opacity="0.35"` : "";
+      const meDot = `<g class="poly me${hot === me.solution ? " hot" : ""}" data-m="${K.esc(me.solution)}"${meOp}><title>${K.esc(me.solution)} · ${K.L(fEn, fZh)}: ${fmt(val(me, fk))}</title>
+        <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="5.8" fill="#fff" stroke="#8c6b45" stroke-width="2.7"/></g>`;
+
+      focusTop = `<line x1="${cx}" y1="${cy}" x2="${xf.toFixed(1)}" y2="${yf.toFixed(1)}" stroke="#8c6b45" stroke-width="3.2" stroke-linecap="round" pointer-events="none"/>
+        <circle cx="${cx}" cy="${cy}" r="3.2" fill="#8c6b45" pointer-events="none"/>
+        ${otherDots}${meDot}`;
+    }
+
+    // Four clickable axis labels, with a prominent warm pill framing the selected dimension
     const labels = AXES.map(([k, en, zh], i) => {
-      const [x, y] = at(i, 115), c = Math.cos(ang(i)), s = Math.sin(ang(i));
-      const anchor = Math.abs(c) < 0.2 ? "middle" : c > 0 ? "start" : "end";
-      const dy = s < -0.5 ? -14 : s > 0.5 ? 8 : -4;
-      return `<text class="ax" x="${x.toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="${anchor}">${K.L(en, zh)}</text>
-        <text class="axv" x="${x.toFixed(1)}" y="${(y + dy + 17).toFixed(1)}" text-anchor="${anchor}">${fmt(val(me, k))}</text>`;
+      const active = i === focusIdx;
+      const dimmed = hasFocus && !active;
+      const pw = K.lang === "zh"
+        ? Math.max(82, zh.length * 15 + 34)
+        : Math.max(88, Math.round(en.length * 7.8 + 26));
+      let tx, ty, tv, anchor, px, py;
+      if (i === 0) {
+        tx = cx; ty = 33; tv = 50; anchor = "middle"; px = cx - pw / 2; py = 14;
+      } else if (i === 1) {
+        tx = 416; ty = 208; tv = 225; anchor = "start"; px = 404; py = 190;
+      } else if (i === 2) {
+        tx = cx; ty = 381; tv = 398; anchor = "middle"; px = cx - pw / 2; py = 362;
+      } else {
+        tx = 104; ty = 208; tv = 225; anchor = "end"; px = 116 - pw; py = 190;
+      }
+      const pill = active
+        ? `<rect x="${px.toFixed(1)}" y="${py}" width="${pw}" height="44" rx="8" fill="#f8f2e8" stroke="#c79e6f" stroke-width="1.35"/>`
+        : "";
+      const txtStyle = active ? ` style="font-size:14.5px;font-weight:700;fill:#1c1c1a"` : "";
+      const valStyle = active ? ` style="font-size:13px;font-weight:700;fill:#8c6b45"` : "";
+      return `<g class="ax-hit" data-dim="${k}"${dimmed ? ` opacity="0.42"` : ""}>
+        ${pill}
+        <text class="ax${active ? " on" : ""}" x="${tx}" y="${ty}" text-anchor="${anchor}"${txtStyle}>${K.L(en, zh)}</text>
+        <text class="axv" x="${tx}" y="${tv}" text-anchor="${anchor}"${valStyle}>${fmt(val(me, k))}</text>
+      </g>`;
     }).join("");
 
     const head = $("u-radar-head");
     if (head) {
-      head.innerHTML = `<strong>${K.L("Overall · Four-Dimension Capability Profile", "综合视图 · 四维能力分布画像")}</strong><span>${K.L(`KnowinAgent-Uni Lite: ${fmt(me.avg[I[state.metric]])}`, `KnowinAgent-Uni Lite：${fmt(me.avg[I[state.metric]])}`)}</span>`;
+      if (!hasFocus) {
+        head.innerHTML = `<strong>${K.L("Overall · Four-Dimension Capability Profile", "综合视图 · 四维能力分布画像")}</strong><span>${K.L(`KnowinAgent-Uni Lite: ${fmt(me.avg[I[state.metric]])}`, `KnowinAgent-Uni Lite：${fmt(me.avg[I[state.metric]])}`)}</span>`;
+      } else {
+        const [fk, fEn, fZh] = AXES[focusIdx];
+        head.innerHTML = `<strong>${K.L(`${fEn} · Highlighted Axis`, `当前高亮：${fZh}维度轴线`)}</strong><span>${K.L(`KnowinAgent-Uni Lite: ${fmt(val(me, fk))}`, `KnowinAgent-Uni Lite：${fmt(val(me, fk))}`)}</span>`;
+      }
     }
-    $("u-radar").classList.toggle("hl", !!hot);
-    $("u-radar").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${K.L("Four-dimension radar chart", "四维雷达图")}">${grid}${othersAll.filter((e) => shown.has(e.solution)).map((e, i) => poly(e, i)).join("")}${poly(me)}${ticks}${labels}</svg>`;
+
+    const radarEl = $("u-radar");
+    radarEl.classList.toggle("hl", !!hot);
+    radarEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${K.L("Four-dimension radar chart", "四维雷达图")}">${grid}${focusHalo}${othersAll.filter((e) => shown.has(e.solution)).map((e, i) => poly(e, i)).join("")}${poly(me)}${ticks}${focusTop}${labels}</svg>`;
+    if (!radarReady) {
+      radarReady = true;
+      setTimeout(() => radarEl.classList.add("ready"), 1100);
+    }
+
     $("u-legend").innerHTML = [me, ...othersAll].map((e, i) => {
       const st = styleOf(e.solution, i - 1);
       const swatch = st.dash
@@ -114,159 +195,19 @@
         : `<i style="background:${st.c}"></i>`;
       return `<button class="${e.me ? "me" : shown.has(e.solution) ? "" : "off"}" data-kind="entry" data-m="${K.esc(e.solution)}">${swatch}${K.esc(e.solution)}</button>`;
     }).join("");
+
     const cap = $("u-radar-cap");
     if (cap) {
       cap.innerHTML = K.L(
-        `<b>Four-dimension capability profile</b> of rule-conforming Agent entries (GPT-6 Astra baseline dashed). Click a system to toggle it, or switch to a dimension tab above for its sorted mastery distribution.`,
-        `合规 Agent 系统的<b>四维能力分布画像</b>（GPT-6 Astra 官方基线以虚线表示）。点击图例可显隐曲线，切换上方维度标签可查看该维度的掌握度排序分布。`
+        `<b>Four-dimension capability profile</b> of rule-conforming Agent entries (GPT-6 Astra baseline dashed). Switch dimension tabs or click an axis to highlight that dimension.`,
+        `合规 Agent 系统的<b>四维能力分布画像</b>（GPT-6 Astra 官方基线以虚线表示）。切换上方维度标签或直接点击轴名即可高亮对应维度轴线。`
       );
     }
   }
 
-  function renderDimensionProfile(dimId) {
-    const dMeta = D.dims.find((d) => d.id === dimId);
-    const isGenSr = dimId === "generalization" && state.metric === "sr";
-    const valOf = (t) => (state.metric === "sr" ? t.sr : t.score);
-    const tasks = D.tasks.filter((t) => t.dim === dimId).slice().sort(
-      isGenSr
-        ? (a, b) => (b.sr_rand - a.sr_rand) || (b.sr_std - a.sr_std)
-        : (a, b) => (valOf(b) - valOf(a)) || (b.sr - a.sr)
-    );
-
-    const W = 520, H = 380, x0 = 42, x1 = 500, yTop = 26, yBot = 326;
-    const n = tasks.length;
-    const plotW = x1 - x0, plotH = yBot - yTop, slotW = plotW / n;
-    const yAt = (v) => yBot - (Math.max(0, Math.min(100, v)) / 100) * plotH;
-
-    const barPath = (x, y, w, h, r = 4) => {
-      if (h <= 0.5) return "";
-      const rr = Math.min(r, w / 2, h);
-      return `M${x.toFixed(1)},${(y + h).toFixed(1)} L${x.toFixed(1)},${(y + rr).toFixed(1)} Q${x.toFixed(1)},${y.toFixed(1)} ${(x + rr).toFixed(1)},${y.toFixed(1)} L${(x + w - rr).toFixed(1)},${y.toFixed(1)} Q${(x + w).toFixed(1)},${y.toFixed(1)} ${(x + w).toFixed(1)},${(y + rr).toFixed(1)} L${(x + w).toFixed(1)},${(y + h).toFixed(1)} Z`;
-    };
-
-    // Y-axis gridlines & ticks (0, 25, 50, 75, 100 — all verified tokens in FACTS.md)
-    const gridSvg = [0, 25, 50, 75, 100].map((v) => {
-      const y = yAt(v).toFixed(1);
-      const stroke = v === 0 ? "#1c1c1a" : v === 100 ? "#ded9cf" : "#e6e2d9";
-      const sw = v === 0 ? "1.2" : "1";
-      const dash = (v === 0 || v === 100) ? "" : ` stroke-dasharray="3 3.5"`;
-      return `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${stroke}" stroke-width="${sw}"${dash}/>
-        <text class="tick" x="${x0 - 8}" y="${(yAt(v) + 3.5).toFixed(1)}" text-anchor="end">${v}</text>`;
-    }).join("");
-
-    // Bars (sorted high to low, zero task names)
-    let barsSvg = "";
-    let valLabelsSvg = "";
-    let xTicksSvg = "";
-
-    tasks.forEach((t, i) => {
-      const cxSlot = x0 + (i + 0.5) * slotW;
-      xTicksSvg += `<text x="${cxSlot.toFixed(1)}" y="${yBot + 17}" text-anchor="middle" font-size="11" fill="#74726c" style="font-variant-numeric:tabular-nums">${i + 1}</text>`;
-
-      if (isGenSr) {
-        if (showStd) {
-          const bw = 10.5, gap = 2;
-          const xStd = cxSlot - bw - gap / 2;
-          const xRnd = cxSlot + gap / 2;
-          const yS = yAt(t.sr_std), hS = yBot - yS;
-          const yR = yAt(t.sr_rand), hR = yBot - yR;
-          const tip = K.L(`Rank #${i + 1} · Standard: ${t.sr_std}% · Clutter: ${t.sr_rand}%`, `排序 #${i + 1} · 标准布局：${t.sr_std}% · 随机杂乱：${t.sr_rand}%`);
-          barsSvg += `<g><title>${tip}</title>
-            <path d="${barPath(xStd, yS, bw, hS, 3)}" fill="#d3dde6" stroke="#4d7394" stroke-width="0.9"/>
-            <path d="${barPath(xRnd, yR, bw, hR, 3)}" fill="#8c6b45"/></g>`;
-          const ly = Math.min(yS, yR) - 6;
-          valLabelsSvg += `<text class="bar-lbl" x="${cxSlot.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8c6b45">${t.sr_rand}%</text>`;
-        } else {
-          const bw = 18, xB = cxSlot - bw / 2;
-          const yR = yAt(t.sr_rand), hR = yBot - yR;
-          const tip = K.L(`Rank #${i + 1} · Clutter: ${t.sr_rand}%`, `排序 #${i + 1} · 随机杂乱：${t.sr_rand}%`);
-          barsSvg += `<g><title>${tip}</title><path d="${barPath(xB, yR, bw, hR, 4)}" fill="#8c6b45"/></g>`;
-          valLabelsSvg += `<text class="bar-lbl" x="${cxSlot.toFixed(1)}" y="${(yR - 6).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="600" fill="#8c6b45">${t.sr_rand}%</text>`;
-        }
-      } else {
-        const v = valOf(t);
-        const bw = n >= 12 ? 19 : n >= 8 ? 27 : 33;
-        const xB = cxSlot - bw / 2, yB = yAt(v), hB = yBot - yB;
-        const fill = v >= 99.99 ? "#8c6b45" : v >= 80 ? "#ad8960" : "#cbc6bc";
-        const valStr = state.metric === "sr"
-          ? `${Number(v.toFixed(0))}%`
-          : (n >= 12 ? `${Number(v.toFixed(1))}` : K.f2(v));
-        const tip = K.L(`Rank #${i + 1} (50 eps): ${state.metric === "sr" ? pct(v) : K.f2(v)}`, `排序 #${i + 1}（50 局）：${state.metric === "sr" ? pct(v) : K.f2(v)}`);
-        barsSvg += `<g><title>${tip}</title><path d="${barPath(xB, yB, bw, hB, 4.5)}" fill="${fill}"/></g>`;
-        valLabelsSvg += `<text class="bar-lbl" x="${cxSlot.toFixed(1)}" y="${(yB - 6).toFixed(1)}" text-anchor="middle" font-size="${n >= 12 ? "9.5" : "10.5"}" font-weight="600" fill="${v >= 80 ? "#8c6b45" : "#5e5c56"}">${valStr}</text>`;
-      }
-    });
-
-    // Horizontal dashed dimension-mean baselines
-    const meMean = dMeta[state.metric];
-    const yMe = yAt(meMean);
-    const meLineTip = `KnowinAgent-Uni Lite · ${K.L(dMeta.en, dMeta.zh)} ${K.L("mean", "均值")}: ${fmt(meMean)}`;
-    const meLineSvg = `<line class="ref-ring poly me${hot === me.solution ? " hot" : ""}" data-m="${K.esc(me.solution)}" x1="${x0}" y1="${yMe.toFixed(1)}" x2="${x1}" y2="${yMe.toFixed(1)}" stroke="#8c6b45" stroke-width="1.6" stroke-dasharray="6 3"><title>${meLineTip}</title></line>`;
-
-    const refsSvg = othersAll.filter((e) => shownRefs.has(e.solution)).map((e) => {
-      const rv = e[dimId][I[state.metric]];
-      const y = yAt(rv);
-      const c = color.get(e.solution);
-      const tip = `${K.esc(e.solution)} · ${K.L(dMeta.en, dMeta.zh)} ${K.L("mean", "均值")}: ${fmt(rv)}`;
-      return `<line class="ref-ring poly${hot === e.solution ? " hot" : ""}" data-m="${K.esc(e.solution)}" x1="${x0}" y1="${y.toFixed(1)}" x2="${x1}" y2="${y.toFixed(1)}" stroke="${c}" stroke-width="1.5" stroke-dasharray="4 3.5"><title>${tip}</title></line>`;
-    }).join("");
-
-    const axisTitle = `<text x="${((x0 + x1) / 2).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="11.5" fill="#74726c">${K.L(`Tasks ranked by performance (1 to ${n}, 50 episodes each)`, `按表现由高到低排列的评测项序号（1 至 ${n}，每项 50 局）`)}</text>`;
-
-    const head = $("u-radar-head");
-    if (head) {
-      head.innerHTML = `<strong>${K.L(`${dMeta.en} · Mastery Distribution (${dMeta.tasks} Tasks)`, `${dMeta.zh}维度 · 能力掌握度分布（共 ${dMeta.tasks} 项）`)}</strong><span>${K.L(`Mean: ${fmt(meMean)}`, `本维均值：${fmt(meMean)}`)}</span>`;
-    }
-    $("u-radar").classList.toggle("hl", !!hot);
-    $("u-radar").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${K.L(`${dMeta.en} mastery distribution chart`, `${dMeta.zh}掌握度分布图`)}">${gridSvg}${barsSvg}${refsSvg}${meLineSvg}${valLabelsSvg}${xTicksSvg}${axisTitle}</svg>`;
-
-    const legendBtns = [];
-    if (isGenSr) {
-      legendBtns.push(`<button class="me" data-kind="static" data-m="${K.esc(me.solution)}"><i style="background:#8c6b45"></i>${K.L("Clutter (25 eps)", "随机杂乱（25 局）")}</button>`);
-      legendBtns.push(`<button class="${showStd ? "" : "off"}" data-kind="std" data-m="__std__"><i style="background:#d3dde6;border:1px solid #4d7394"></i>${K.L("Standard (25 eps)", "标准布局（25 局）")}</button>`);
-    } else {
-      legendBtns.push(`<button class="me" data-kind="static" data-m="${K.esc(me.solution)}"><i class="dash" style="color:#8c6b45"></i>${K.esc(me.solution)} (${fmt(meMean)})</button>`);
-    }
-    othersAll.forEach((e) => {
-      const c = color.get(e.solution);
-      const rv = fmt(e[dimId][I[state.metric]]);
-      legendBtns.push(`<button class="${shownRefs.has(e.solution) ? "" : "off"}" data-kind="ref" data-m="${K.esc(e.solution)}"><i class="dash" style="color:${c}"></i>${K.esc(e.solution)} (${rv})</button>`);
-    });
-    $("u-legend").innerHTML = legendBtns.join("");
-
-    const cap = $("u-radar-cap");
-    if (cap) {
-      cap.innerHTML = isGenSr
-        ? K.L(
-            `<b>${dMeta.en} mastery distribution</b> across ${dMeta.tasks} official tasks (slate: standard 25 eps; bronze: randomized clutter 25 eps). Dashed lines mark conforming Agent dimension averages.`,
-            `<b>${dMeta.zh}维度掌握度分布</b>（共 ${dMeta.tasks} 项；浅蓝灰为标准布局 25 局，铜色为随机杂乱 25 局）。水平虚线表示各合规 Agent 方案的本维均值。`
-          )
-        : K.L(
-            `<b>${dMeta.en} mastery distribution</b> across all ${dMeta.tasks} official tasks (50 episodes each, sorted high to low). Dashed lines mark conforming Agent dimension averages.`,
-            `<b>${dMeta.zh}维度掌握度分布</b>（全部 ${dMeta.tasks} 项官方评测，每项 50 局，按表现由高到低排列）。水平虚线表示各合规 Agent 方案的本维均值。`
-          );
-    }
-  }
-
-  function drawRadar() {
-    if (state.dim === "avg") renderOverallRadar();
-    else renderDimensionProfile(state.dim);
-  }
-
   $("u-legend").addEventListener("click", (e) => {
-    const b = e.target.closest("button"); if (!b) return;
-    const kind = b.dataset.kind, m = b.dataset.m;
-    if (kind === "entry") {
-      if (b.classList.contains("me")) return;
-      shown.has(m) ? shown.delete(m) : shown.add(m);
-      drawRadar();
-    } else if (kind === "ref") {
-      shownRefs.has(m) ? shownRefs.delete(m) : shownRefs.add(m);
-      drawRadar();
-    } else if (kind === "std") {
-      showStd = !showStd;
-      drawRadar();
-    }
+    const b = e.target.closest("button"); if (!b || b.classList.contains("me")) return;
+    const m = b.dataset.m; shown.has(m) ? shown.delete(m) : shown.add(m); drawRadar();
   });
   const setHot = (m) => {
     if (hot === m) return; hot = m;
@@ -275,15 +216,13 @@
   };
   $("u-legend").addEventListener("mouseover", (e) => {
     const b = e.target.closest("button");
-    if (!b) return setHot(null);
-    const kind = b.dataset.kind, m = b.dataset.m;
-    if (kind === "static" || b.classList.contains("me")) return setHot(m);
-    if (kind === "std") return setHot(showStd ? m : null);
-    if (kind === "entry") return setHot(shown.has(m) ? m : null);
-    if (kind === "ref") return setHot(shownRefs.has(m) ? m : null);
-    setHot(null);
+    setHot(b && (b.classList.contains("me") || shown.has(b.dataset.m)) ? b.dataset.m : null);
   });
   $("u-legend").addEventListener("mouseleave", () => setHot(null));
+  $("u-radar").addEventListener("click", (e) => {
+    const ax = e.target.closest(".ax-hit[data-dim]");
+    if (ax) selectDim(ax.dataset.dim === state.dim ? "avg" : ax.dataset.dim);
+  });
   $("u-radar").addEventListener("mouseover", (e) => setHot(e.target.closest(".poly")?.dataset.m ?? null));
   $("u-radar").addEventListener("mouseleave", () => setHot(null));
 
