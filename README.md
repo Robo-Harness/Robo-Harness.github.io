@@ -3,7 +3,7 @@
 Static project page for **Robo-Harness K1: Harnessing Robot-Use Agents via Perception Augmentation**.
 
 - Project page: `/k1/`.
-- KnowinAgent-for-RoboDojo: `/KnowinAgent-for-RoboDojo/`. The homepage (`index.html`, data in `data/uni_official.json`) describes **KnowinAgent-Uni Lite** and its official RoboDojo-Agent leaderboard result (2026-12-17). The earlier RSI version is kept as archived pages with a version banner: `rsi.html` (former homepage), `leaderboard.html`, `results.html`, `showcase.html` (270 test-episode videos) and `realworld.html` (real-world rollouts). Their scores are the team's own evaluation, not official results.
+- KnowinAgent-for-RoboDojo: `/KnowinAgent-for-RoboDojo/`. The homepage (`index.html`, data in `data/uni_official.json`) describes **KnowinAgent-Uni** (submitted to the official RoboDojo-Agent leaderboard as **KnowinAgent-Uni Lite**, 2026-12-17). The earlier RSI version is kept as archived pages with a version banner: `rsi.html` (former homepage), `leaderboard.html`, `results.html`, `showcase.html` (270 test-episode videos) and `realworld.html` (real-world rollouts). Their scores are the team's own evaluation, not official results.
 - `/KnowinAgent-RoboDojo/` only redirects to `/KnowinAgent-for-RoboDojo/`.
 - The root page redirects to `/k1/`.
 - Algorithm source: [Robo-Harness/k1](https://github.com/Robo-Harness/k1).

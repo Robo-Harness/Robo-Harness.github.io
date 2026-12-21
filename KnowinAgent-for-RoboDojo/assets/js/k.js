@@ -8,7 +8,7 @@
   root.dataset.lang = lang;
   root.lang = lang === "zh" ? "zh-CN" : "en";
 
-  // index.html is the Uni Lite homepage (body[data-site="uni"]); every other page is the archived RSI version.
+  // index.html is the KnowinAgent-Uni homepage (body[data-site="uni"]); every other page is the archived RSI version.
   const UNI = document.body.dataset.site === "uni";
   const PAGES = UNI ? [
     ["index.html", "Overview", "概览"],
@@ -24,7 +24,7 @@
     ["results.html", "Per-task", "逐任务"],
     ["showcase.html", "Rollouts", "录像"],
     ["realworld.html", "Real-World", "真机"],
-    ["index.html", "Uni Lite (current)", "Uni Lite（当前版本）"],
+    ["index.html", "Uni (current)", "Uni（当前版本）"],
   ];
   const link = ([h, en, zh]) => `<a href="${h}" class="${h === here ? "on" : ""}">${both(en, zh)}</a>`;
   const here = location.pathname.split("/").pop() || "index.html";

@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KnowinAgent-Uni Lite: A Training-Free, Task-Agnostic Embodied Agent Framework for In-Context Bimanual Manipulation</title>
-  <meta name="title-en" content="KnowinAgent-Uni Lite: A Training-Free, Task-Agnostic Embodied Agent Framework for In-Context Bimanual Manipulation">
-  <meta name="title-zh" content="KnowinAgent-Uni Lite：面向复杂双臂任务的免训练、零预置、在线上下文编译具身智能体框架">
-  <meta name="description" content="KnowinAgent-Uni Lite synthesizes parameterized bimanual manipulation skills in context within a single episode, with zero policy training and zero pre-loaded task skills. On the official RoboDojo-Agent leaderboard (34 tasks, 1,700 episodes), it achieves 83.69% average success rate and 85.45 average score, ranking first in success rate among rule-conforming Agent entries overall and in Generalization, Precision, and Long-Horizon.">
+  <title>KnowinAgent-Uni: A Training-Free, Task-Agnostic Embodied Agent Framework for In-Context Bimanual Manipulation</title>
+  <meta name="title-en" content="KnowinAgent-Uni: A Training-Free, Task-Agnostic Embodied Agent Framework for In-Context Bimanual Manipulation">
+  <meta name="title-zh" content="KnowinAgent-Uni：面向复杂双臂任务的免训练、零预置、在线上下文编译具身智能体框架">
+  <meta name="description" content="KnowinAgent-Uni synthesizes parameterized bimanual manipulation skills in context within a single episode, with zero policy training and zero pre-loaded task skills. Evaluated as KnowinAgent-Uni Lite on the official RoboDojo-Agent leaderboard (34 tasks, 1,700 episodes), it achieves 83.69% average success rate and 85.45 average score, ranking first in success rate among rule-conforming Agent entries overall and in Generalization, Precision, and Long-Horizon.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/knowin.css">
 </head>
@@ -14,7 +14,7 @@
   <section class="hero" id="top">
     <div class="shell">
       <div class="kicker">RoboDojo Agent Track · Bimanual Manipulation</div>
-      <h1>Knowin<b>Agent</b><wbr><span class="rd">-Uni Lite</span></h1>
+      <h1>Knowin<b>Agent</b><wbr><span class="rd">-Uni</span></h1>
       <p class="tag">
         <span lang="en">A training-free, task-agnostic embodied agent framework for in-context bimanual manipulation</span>
         <span lang="zh">面向复杂双臂任务的免训练、零预置、在线上下文编译具身智能体框架</span>
@@ -86,10 +86,10 @@
         <span lang="en">In-context reasoning that lands in the physical world</span>
         <span lang="zh">让上下文推理直接落到物理世界</span>
       </h2>
-      <p lang="en">Generalist robot manipulation typically requires either task-specific demonstration datasets for policy training or multi-episode practice to accumulate per-task skills. We present KnowinAgent-Uni Lite, an embodied agent framework that removes both prerequisites by turning a single evaluation episode into a self-contained perception, synthesis, and execution loop. Inside a read-only container with zero cross-episode state, our coding agent distills task invariants from the text specification and an RGB preview video into a coordinate-free program discarded at episode exit. A task-agnostic robotics runtime grounds every call from three RGB cameras and proprioception alone, combining multi-view stereo calibration and zero-tick kinematic preflight with structured contact feedback and zero-history visual critic auditing.</p>
-      <p lang="en">Across all 1,700 official evaluation episodes (34 tasks, 50 episodes each) on the RoboDojo-Agent leaderboard, KnowinAgent-Uni Lite achieves an <b>83.69%</b> average success rate and an <b>85.45</b> average score. Among rule-conforming Agent entries, it ranks <b>first in success rate on four counts</b>: Overall, Generalization (<b>79.33%</b>), Precision (<b>81.00%</b>), and Long-Horizon (<b>83.75%</b>). Seven tasks succeed in all 50 episodes, and randomized cluttered layouts reach <b>79.67%</b> success rate alongside <b>79.00%</b> on standard layouts.</p>
-      <p lang="zh">通用双臂操作通常依赖大规模示教数据微调策略，或依赖多回合试错练习沉淀专属技能。KnowinAgent-Uni Lite 同时省去这两类前置代价，将单局测试构造成自包含的“感知、合成、执行、核验”物理闭环：在无跨局记忆的只读隔离容器内，编程智能体从官方任务文本与单段 RGB 预览视频中提炼操作不变量，当场编译出参数化、禁绝硬编码坐标的本局操作程序（局末即销毁）；底层任务无关的机器人运行时则仅凭三路 RGB 相机与本体感知，为上层代码提供四重闭环物理约束：（1）多视极线立体校验与三级单目尺度标定，（2）零仿真步开销的运动学与双臂胶囊体防撞预演，（3）结构化接触受阻回执与主动下压支撑探测，以及（4）物理静置终态比对与零历史独立视觉评审。全部评测任务共用同一套指令、通用 SDK 与配置，无网络训练，无任务分支。</p>
-      <p lang="zh">在 RoboDojo-Agent 官方榜单的 34 项任务、1,700 局盲测中，KnowinAgent-Uni Lite 取得 <b>83.69%</b> 平均成功率与 <b>85.45</b> 四维均分，在所有合规 Agent 方案中夺得<b>总体、泛化（79.33%）、精度（81.00%）与长程（83.75%）四项成功率第一</b>；其中 7 项任务实现 50 局全胜，12 项泛化任务在随机杂乱布局下取得 <b>79.67%</b> 成功率（标准布局为 <b>79.00%</b>）。</p>
+      <p lang="en">Generalist robot manipulation typically requires either task-specific demonstration datasets for policy training or multi-episode practice to accumulate per-task skills. We present KnowinAgent-Uni, an embodied agent framework that removes both prerequisites by turning a single evaluation episode into a self-contained perception, synthesis, and execution loop. Inside a read-only container with zero cross-episode state, our coding agent distills task invariants from the text specification and an RGB preview video into a coordinate-free program discarded at episode exit. A task-agnostic robotics runtime grounds every call from three RGB cameras and proprioception alone, combining multi-view stereo calibration and zero-tick kinematic preflight with structured contact feedback and zero-history visual critic auditing.</p>
+      <p lang="en">Across all 1,700 official evaluation episodes (34 tasks, 50 episodes each) on the RoboDojo-Agent leaderboard, KnowinAgent-Uni achieves an <b>83.69%</b> average success rate and an <b>85.45</b> average score. Among rule-conforming Agent entries, it ranks <b>first in success rate on four counts</b>: Overall, Generalization (<b>79.33%</b>), Precision (<b>81.00%</b>), and Long-Horizon (<b>83.75%</b>). Seven tasks succeed in all 50 episodes, and randomized cluttered layouts reach <b>79.67%</b> success rate alongside <b>79.00%</b> on standard layouts.</p>
+      <p lang="zh">通用双臂操作通常依赖大规模示教数据微调策略，或依赖多回合试错练习沉淀专属技能。KnowinAgent-Uni 同时省去这两类前置代价，将单局测试构造成自包含的“感知、合成、执行、核验”物理闭环：在无跨局记忆的只读隔离容器内，编程智能体从官方任务文本与单段 RGB 预览视频中提炼操作不变量，当场编译出参数化、禁绝硬编码坐标的本局操作程序（局末即销毁）；底层任务无关的机器人运行时则仅凭三路 RGB 相机与本体感知，为上层代码提供四重闭环物理约束：（1）多视极线立体校验与三级单目尺度标定，（2）零仿真步开销的运动学与双臂胶囊体防撞预演，（3）结构化接触受阻回执与主动下压支撑探测，以及（4）物理静置终态比对与零历史独立视觉评审。全部评测任务共用同一套指令、通用 SDK 与配置，无网络训练，无任务分支。</p>
+      <p lang="zh">在 RoboDojo-Agent 官方榜单的 34 项任务、1,700 局盲测中，KnowinAgent-Uni 取得 <b>83.69%</b> 平均成功率与 <b>85.45</b> 四维均分，在所有合规 Agent 方案中夺得<b>总体、泛化（79.33%）、精度（81.00%）与长程（83.75%）四项成功率第一</b>；其中 7 项任务实现 50 局全胜，12 项泛化任务在随机杂乱布局下取得 <b>79.67%</b> 成功率（标准布局为 <b>79.00%</b>）。</p>
     </div>
   </section>
 
@@ -102,8 +102,8 @@
           <span lang="zh">RoboDojo-Agent 官方榜单：四项成功率位居合规方案第一</span>
         </h2>
         <p class="lead">
-          <span lang="en">Evaluated by the official RoboDojo server (Separate mode, Seed 3, listed 2026-12-17) over 34 tasks × 50 episodes = 1,700 episodes. Compared to the official GPT-6 Astra baseline (20.36% SR) and contemporaneous Agent systems, KnowinAgent-Uni Lite leads overall success rate (<b>83.69%</b>) while ranking second in total score (<b>85.45</b> vs. 85.87 for HERON-WorldRUA). Switch dimensions or metrics below to inspect the profile.</span>
-          <span lang="zh">由 RoboDojo 官方评测服务器独立盲测（Separate 模式，Seed 3，2026-12-17 上榜），覆盖 34 项基础任务 × 50 局 = 1,700 局。相比官方基线 GPT-6 Astra（20.36% SR）及同期合规 Agent 系统，KnowinAgent-Uni Lite 在综合成功率上以 <b>83.69%</b> 位居第一，四维均分以 <b>85.45</b> 位列第二（仅次于 HERON-WorldRUA 的 85.87）。切换下方维度或指标可动态重排对比。</span>
+          <span lang="en">Evaluated by the official RoboDojo server (Separate mode, Seed 3, listed 2026-12-17) over 34 tasks × 50 episodes = 1,700 episodes, where our frozen zero-training release was submitted under the entry name <b>KnowinAgent-Uni Lite</b>. Compared to the official GPT-6 Astra baseline (20.36% SR) and contemporaneous Agent systems, KnowinAgent-Uni leads overall success rate (<b>83.69%</b>) while ranking second in total score (<b>85.45</b> vs. 85.87 for HERON-WorldRUA). Switch dimensions or metrics below to inspect the profile.</span>
+          <span lang="zh">由 RoboDojo 官方评测服务器独立盲测（Separate 模式，Seed 3，2026-12-17 上榜），覆盖 34 项基础任务 × 50 局 = 1,700 局；本次提交至官方榜单的零训练冻结版本条目名称为 <b>KnowinAgent-Uni Lite</b>。相比官方基线 GPT-6 Astra（20.36% SR）及同期合规 Agent 系统，KnowinAgent-Uni 在综合成功率上以 <b>83.69%</b> 位居第一，四维均分以 <b>85.45</b> 位列第二（仅次于 HERON-WorldRUA 的 85.87）。切换下方维度或指标可动态重排对比。</span>
         </p>
       </div>
 
@@ -145,7 +145,7 @@
           <span lang="zh">参数化现场测量，让单局技能直接跨越随机杂乱干扰</span>
         </h2>
         <p class="lead">
-          <span lang="en">In the 12 Generalization tasks, half of the 50 official episodes evaluate clean standard layouts and half inject unseen distractors, randomized surface textures, and displaced poses. Because Uni Lite forbids hardcoded 3D coordinates and binds every grasp and placement to live stereo geometry, success holds steady across all 600 Generalization episodes (<b>79.00%</b> standard vs. <b>79.67%</b> randomized clutter).</span>
+          <span lang="en">In the 12 Generalization tasks, half of the 50 official episodes evaluate clean standard layouts and half inject unseen distractors, randomized surface textures, and displaced poses. Because KnowinAgent-Uni forbids hardcoded 3D coordinates and binds every grasp and placement to live stereo geometry, success holds steady across all 600 Generalization episodes (<b>79.00%</b> standard vs. <b>79.67%</b> randomized clutter).</span>
           <span lang="zh">在 12 项泛化任务中，官方 50 局盲测等分为 25 局标准布局与 25 局随机杂乱变体（引入未见干扰物、随机台面纹理与大范围位姿偏移）。得益于 AST 沙箱禁绝硬编码坐标、强制所有动作绑定现场三维立体测量，系统在全部 600 局泛化盲测中保持稳健（标准布局 <b>79.00%</b>，随机杂乱布局 <b>79.67%</b>，本次评测未见整体下降）。</span>
         </p>
       </div>
@@ -317,8 +317,8 @@
           <span lang="zh">双臂真机平台闭环验证与从 RSI 到 Uni 的范式演进</span>
         </h2>
         <p class="lead">
-          <span lang="en">KnowinAgent's metric multi-view stereo perception, ray-gap gating, and closed-loop contact recovery transfer directly to a physical dual-arm AgileX Piper tabletop station (documented in the RSI technical report, arXiv:2612.01893). While the earlier RSI edition crystallized skills across a median of 2 practice episodes (87.60 across 54 variants in team self-evaluation), KnowinAgent-Uni Lite was rebuilt from scratch under the 2026-11-14 Agent Track rules to synthesize skills strictly within a single test episode.</span>
-          <span lang="zh">KnowinAgent 的多视标定三角测量、双视射线门控与接触闭环纠错架构已在物理双臂 AgileX Piper 桌面平台上完成真机闭环验证（详见前序 RSI 版技术报告 arXiv:2612.01893）。早期的 RSI 版本通过平均 2 局练习沉淀冻结技能（54 个任务变体自测均分 87.60）；面向 2026-11-14 发布的 Agent 赛道新规，我们将系统从头重构为 KnowinAgent-Uni Lite，实现了无需任何赛前练习的单局在线技能合成。</span>
+          <span lang="en">KnowinAgent's metric multi-view stereo perception, ray-gap gating, and closed-loop contact recovery transfer directly to a physical dual-arm AgileX Piper tabletop station (documented in the RSI technical report, arXiv:2612.01893). While the earlier RSI edition crystallized skills across a median of 2 practice episodes (87.60 across 54 variants in team self-evaluation), KnowinAgent-Uni was rebuilt from scratch under the 2026-11-14 Agent Track rules to synthesize skills strictly within a single test episode.</span>
+          <span lang="zh">KnowinAgent 的多视标定三角测量、双视射线门控与接触闭环纠错架构已在物理双臂 AgileX Piper 桌面平台上完成真机闭环验证（详见前序 RSI 版技术报告 arXiv:2612.01893）。早期的 RSI 版本通过平均 2 局练习沉淀冻结技能（54 个任务变体自测均分 87.60）；面向 2026-11-14 发布的 Agent 赛道新规，我们将系统从头重构为 KnowinAgent-Uni，实现了无需任何赛前练习的单局在线技能合成。</span>
         </p>
       </div>
 
@@ -365,9 +365,9 @@
           <span lang="zh">榜单后诊断性上限研究（V1.1 至 V1.5.3）：未见布局下的瓶颈归因与工程上界</span>
         </summary>
         <div class="body">
-          <p lang="en">Following the 2026-12-17 official leaderboard release, we conducted a controlled diagnostic iteration (19 commits) to determine whether Uni Lite's remaining low-scoring tasks stem from fundamental perception limits or missing low-level control primitives. We added general SDK operators (tool-point frame binding, continuous waypoint paths, hinge arcs, pitch-matched helical stepping, two-view visual servoing, and PhysX joint-limit recovery) alongside expanded task-level guidance in the shared prompt.</p>
+          <p lang="en">Following the 2026-12-17 official leaderboard release, we conducted a controlled diagnostic iteration (19 commits) to determine whether the official Uni Lite submission's remaining low-scoring tasks stem from fundamental perception limits or missing low-level control primitives. We added general SDK operators (tool-point frame binding, continuous waypoint paths, hinge arcs, pitch-matched helical stepping, two-view visual servoing, and PhysX joint-limit recovery) alongside expanded task-level guidance in the shared prompt.</p>
           <p lang="en"><b>Compliance boundary:</b> Because these updates inspected failure rollouts on local RoboDojo layouts (prohibited by Agent Track Rule §3) and introduced procedure-specific numerical guidance into the shared prompt (outside Rule §4 generality), this branch is <b>strictly an in-distribution diagnostic upper bound, not a rule-conforming leaderboard entry</b>, and cannot be compared against official leaderboard scores. On a frozen single-commit evaluation of <b>V1.5.3</b> across 34 tasks × 3 unseen deduplicated layouts = <b>102 episodes</b>, the diagnostic system reaches <b>99.31</b> four-dimension score and <b>98.26%</b> SR (100/102 full-score episodes; 32/34 tasks at 3/3, lifting <code class="k">play_Xylophone</code> from 10.00 to 100.00 and <code class="k">fill_egg_holder</code> from 23.10 to 96.67), without an ablation separating general SDK primitives from prompt refinements.</p>
-          <p lang="zh">在 2026-12-17 官方成绩公布后，我们开展了一组受控诊断迭代（共 19 次提交），以厘清 Uni Lite 余留短板究竟源于底层视觉感知极限还是低层执行原语缺失。我们在通用 SDK 中补充了工具工作点坐标系绑定、连续路点轨迹、铰链圆弧运动、带进给螺旋步进、双视伺服微调与 PhysX 越限脱困等控制原语，同时在共享提示词中增补了更细粒度的操作规程。</p>
+          <p lang="zh">在 2026-12-17 官方成绩公布后，我们开展了一组受控诊断迭代（共 19 次提交），以厘清官方提交版本（Uni Lite）余留短板究竟源于底层视觉感知极限还是低层执行原语缺失。我们在通用 SDK 中补充了工具工作点坐标系绑定、连续路点轨迹、铰链圆弧运动、带进给螺旋步进、双视伺服微调与 PhysX 越限脱困等控制原语，同时在共享提示词中增补了更细粒度的操作规程。</p>
           <p lang="zh"><b>合规边界声明：</b>由于上述迭代分析了本地 RoboDojo 布局上的失败回放（违反 Agent 赛道规则 §3），且共享提示词中包含了针对特定装配几何的数值化流程（不满足规则 §4 的通用性定义），该分支<b>仅作为分布内工程诊断上界，不构成合规榜单提交，亦不可与官方榜单成绩直接横向对比</b>。在单一冻结版本 <b>V1.5.3</b> 的 34 项任务 × 3 个去重未见布局 = <b>102 局</b>独立测试中，诊断系统取得四维均分 <b>99.31</b> 与成功率 <b>98.26%</b>（100/102 局满分，32/34 项任务 3/3 全满；其中 <code class="k">play_Xylophone</code> 由官方 10.00 升至 3/3 满分，<code class="k">fill_egg_holder</code> 由 23.10 升至 96.67；当前尚未做区分通用 SDK 原语与提示词贡献的独立消融）。</p>
         </div>
       </details>
@@ -378,7 +378,7 @@
     <div class="narrow">
       <div class="eyebrow"><span lang="en">Links and Citation</span><span lang="zh">链接与学术引用</span></div>
       <ul class="linklist">
-        <li><a href="https://github.com/Robo-Harness/KnowinAgent-for-RoboDojo" target="_blank" rel="noopener"><span lang="en">GitHub Repository (main = Uni Lite)</span><span lang="zh">开源仓库（main = Uni Lite）</span></a></li>
+        <li><a href="https://github.com/Robo-Harness/KnowinAgent-for-RoboDojo" target="_blank" rel="noopener"><span lang="en">GitHub Repository (main = KnowinAgent-Uni)</span><span lang="zh">开源仓库（main = KnowinAgent-Uni）</span></a></li>
         <li><a href="https://github.com/Robo-Harness/KnowinAgent-for-RoboDojo/tree/rsi" target="_blank" rel="noopener"><span lang="en">Archived RSI Branch</span><span lang="zh">早期 RSI 分支代码</span></a></li>
         <li><a href="https://github.com/XPolicyLab/XPolicyLab/pull/222" target="_blank" rel="noopener">XPolicyLab PR #222</a></li>
         <li><a href="https://robodojo-benchmark.com/leaderboard" target="_blank" rel="noopener"><span lang="en">Official RoboDojo-Agent Leaderboard</span><span lang="zh">RoboDojo-Agent 官方总榜</span></a></li>
@@ -414,7 +414,7 @@
     </div>
   </div>
 
-  <script src="assets/js/k.js"></script>
+  <script src="assets/js/k.js?v=2"></script>
   <script src="assets/js/p-uni.js?v=6"></script>
 </body>
 </html>

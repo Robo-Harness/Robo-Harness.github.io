@@ -1,4 +1,4 @@
-// Uni Lite homepage: official RoboDojo-Agent results, generalization chart, and clean rollout gallery.
+// KnowinAgent-Uni homepage: official RoboDojo-Agent results, generalization chart, and clean rollout gallery.
 (async function () {
   const D = await K.json("data/uni_official.json");
   const $ = (id) => document.getElementById(id);
@@ -170,7 +170,7 @@
     drawClutterChart();
   }
 
-  // Featured 8 official 25fps continuous-physics Uni Lite rollouts (uniform warm-wood tabletop, matching RSI)
+  // Featured 8 official 25fps continuous-physics KnowinAgent-Uni rollouts (uniform warm-wood tabletop, matching RSI)
   const FEATURED = [
     ["fold_clothes", "Deformable", "柔性折叠"],
     ["pour_liquid_into_cup", "Fluid pouring", "液体倾倒"],
