@@ -13,9 +13,11 @@
   const PAGES = UNI ? [
     ["index.html", "Overview", "概览"],
     ["#results", "Results", "结果"],
+    ["#analysis", "Generalization", "泛化分析"],
     ["#method", "Method", "方法"],
+    ["#rollouts", "Rollouts", "录像"],
     ["#realworld", "Real-World", "真机"],
-    ["rsi.html", "RSI version", "RSI 版本"],
+    ["rsi.html", "RSI Edition", "RSI 版本"],
   ] : [
     ["rsi.html", "RSI Overview", "RSI 概览"],
     ["leaderboard.html", "Leaderboard", "榜单"],
@@ -31,8 +33,8 @@
     "Scores on this page are the team's own RoboDojo simulation results, each task variant tested on 5 randomly selected layouts. Leaderboard comparisons use the public RoboDojo leaderboard snapshot of November 3, 2026. These are not official results and are for reference only.",
     "本页成绩为团队在 RoboDojo 仿真环境中的自测结果，每个任务变体随机选取 5 个布局测试；榜单对照采用 2026 年 11 月 3 日的 RoboDojo 公开榜单快照。以上结果并非官方成绩，仅供参考。");
   const UNINOTE = both(
-    "Results on this page are from the official RoboDojo-Agent leaderboard (Separate mode, Seed 3, listed on 2026-12-17): 34 tasks × 50 episodes = 1,700 episodes, averaged over four dimensions without Open. Ranks count rule-conforming Agent entries only, and entries use different base models. The archived RSI pages report the team's own evaluation of an earlier version.",
-    "本页成绩来自 RoboDojo-Agent 官方榜单（Separate 模式，Seed 3，2026-12-17 上榜）：34 个任务 × 每个 50 局 = 1,700 局，按四个维度等权平均，不含 Open。排名只统计符合规则的 Agent 条目，各条目的基座模型不同。RSI 归档页面中的成绩是团队对早期版本的自测。");
+    "Results on this page come from the official RoboDojo-Agent leaderboard (Separate mode, Seed 3, listed 2026-12-17): 34 tasks × 50 episodes = 1,700 episodes, averaged equally over four dimensions, excluding Open. Rankings count rule-conforming Agent entries only; entries use different base models. Results on the archived RSI pages are the team's own evaluation of an earlier version.",
+    "本页成绩来自 RoboDojo-Agent 官方榜单（Separate 模式，Seed 3，2026-12-17 上榜）：34 个任务 × 50 局，共 1,700 局，按四个维度等权平均，不含 Open。排名仅统计符合规则的 Agent 方案；各方案使用的基座模型不同。RSI 版本页面中的成绩为团队对早期版本的自测结果。");
   document.querySelectorAll("[data-evalnote]").forEach((el) => (el.innerHTML = EVALNOTE));
 
   const top = document.createElement("header");

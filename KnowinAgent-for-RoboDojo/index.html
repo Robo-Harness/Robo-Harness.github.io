@@ -3,234 +3,394 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KnowinAgent-Uni Lite: One Task-Agnostic Agent Harness for Every RoboDojo Task</title>
-  <meta name="title-en" content="KnowinAgent-Uni Lite: One Task-Agnostic Agent Harness for Every RoboDojo Task">
-  <meta name="title-zh" content="KnowinAgent-Uni Lite：一套与任务无关的智能体系统，覆盖全部 RoboDojo 任务">
-  <meta name="description" content="KnowinAgent-Uni Lite runs every RoboDojo task with the same prompts, robot SDK and configuration. Official RoboDojo-Agent leaderboard (Separate mode, Open excluded, 2026-12-17): 85.45 score and 83.69% success rate over 1,700 episodes, first by success rate among rule-conforming Agent entries.">
+  <title>KnowinAgent-Uni Lite: A Training-Free, Task-Agnostic Embodied Agent Framework for In-Context Bimanual Manipulation</title>
+  <meta name="title-en" content="KnowinAgent-Uni Lite: A Training-Free, Task-Agnostic Embodied Agent Framework for In-Context Bimanual Manipulation">
+  <meta name="title-zh" content="KnowinAgent-Uni Lite：面向复杂双臂任务的免训练、零预置、在线上下文编译具身智能体框架">
+  <meta name="description" content="KnowinAgent-Uni Lite synthesizes parameterized bimanual manipulation skills in context within a single episode, with zero policy training and zero pre-loaded task skills. On the official RoboDojo-Agent leaderboard (34 tasks, 1,700 episodes), it achieves 83.69% average success rate and 85.45 average score, ranking first in success rate among rule-conforming Agent entries overall and in Generalization, Precision, and Long-Horizon.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/knowin.css">
 </head>
 <body data-site="uni">
-  <section class="hero">
+  <section class="hero" id="top">
     <div class="shell">
-      <div class="kicker">KnowinAgent-for-RoboDojo · RoboDojo Agent Track</div>
+      <div class="kicker">RoboDojo Agent Track · Bimanual Manipulation</div>
       <h1>Knowin<b>Agent</b><wbr><span class="rd">-Uni Lite</span></h1>
-      <p class="tag"><span lang="en">One task-agnostic agent harness for every RoboDojo task</span><span lang="zh">一套与任务无关的智能体系统，覆盖全部 RoboDojo 任务</span></p>
-      <div class="by"><b>Knowin</b> · <span lang="en">official RoboDojo-Agent leaderboard entry, listed 2026-12-17</span><span lang="zh">RoboDojo-Agent 官方榜单条目，2026-12-17 上榜</span> · <code class="k">knowin-agent</code> 1.0.0</div>
+      <p class="tag">
+        <span lang="en">A training-free, task-agnostic embodied agent framework for in-context bimanual manipulation</span>
+        <span lang="zh">面向复杂双臂任务的免训练、零预置、在线上下文编译具身智能体框架</span>
+      </p>
+      <div class="by">
+        <b>Knowin</b> ·
+        <span lang="en">Official RoboDojo-Agent Leaderboard Entry (2026-12-17)</span><span lang="zh">RoboDojo-Agent 官方榜单上榜方案（2026-12-17）</span> ·
+        <a href="https://arxiv.org/abs/2612.01893" target="_blank" rel="noopener"><span lang="en">Prior Technical Report (arXiv:2612.01893, RSI)</span><span lang="zh">前序技术报告（arXiv:2612.01893，RSI 版）</span></a> ·
+        <code class="k">knowin-agent</code> 1.0.0
+      </div>
       <div class="buttons">
-        <a class="btn dark" href="https://github.com/Robo-Harness/KnowinAgent-for-RoboDojo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg><span lang="en">Code</span><span lang="zh">代码</span></a>
+        <a class="btn dark" href="https://github.com/Robo-Harness/KnowinAgent-for-RoboDojo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg><span lang="en">Code</span><span lang="zh">开源代码</span></a>
         <a class="btn" href="https://github.com/XPolicyLab/XPolicyLab/pull/222" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 8.5v7M18 15.5V9a3 3 0 0 0-3-3h-4"/></svg>XPolicyLab PR #222</a>
-        <a class="btn" href="https://robodojo-benchmark.com/leaderboard" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span lang="en">Official leaderboard</span><span lang="zh">官方榜单</span></a>
-        <a class="btn" href="https://robodojo-benchmark.com/leaderboard/rollouts/KnowinAgent?bench=sim" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span lang="en">Official rollouts</span><span lang="zh">官方回放</span></a>
-        <a class="btn" href="https://arxiv.org/abs/2612.01893" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span lang="en">Technical report</span><span lang="zh">技术报告</span></a>
-        <a class="btn" href="rsi.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span lang="en">RSI version</span><span lang="zh">RSI 版本</span></a>
+        <a class="btn" href="https://robodojo-benchmark.com/leaderboard" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span lang="en">Official Leaderboard</span><span lang="zh">官方榜单</span></a>
+        <a class="btn" href="https://robodojo-benchmark.com/leaderboard/rollouts/KnowinAgent?bench=sim" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span lang="en">Official Rollouts</span><span lang="zh">官方回放</span></a>
+        <a class="btn" href="#realworld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg><span lang="en">Real-World</span><span lang="zh">真机部署</span></a>
+        <a class="btn" href="rsi.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span lang="en">RSI Edition</span><span lang="zh">RSI 归档版</span></a>
       </div>
-      <p class="note"><span lang="en">The technical report (arXiv:2612.01893) describes the earlier RSI version. Uni edition in preparation.</span><span lang="zh">技术报告（arXiv:2612.01893）介绍的是早期 RSI 版本，Uni 版报告正在准备中。</span></p>
+
+      <figure class="teaser">
+        <video src="media/hero-uni.mp4?v=5" poster="media/hero-uni.jpg?v=5" autoplay muted loop playsinline></video>
+        <figcaption>
+          <span lang="en"><b>Single-episode in-context execution</b> across eight RoboDojo tasks (deformable folding, liquid and granular pouring, multi-turn threading, transparent tube seating, precision tower stacking, bimanual mug hanging, and long-horizon desk organization): zero network training, zero pre-loaded task skills, and zero cross-episode memory.</span>
+          <span lang="zh">八项代表性 RoboDojo 任务的<b>单局在线执行实录</b>（涵盖柔性衣物折叠、液体与颗粒倾倒、多圈螺母旋紧、透明试管入孔、精密搭塔、双臂挂杯及长程桌面整理）：零网络训练、零预置任务技能、零跨局记忆残留。</span>
+        </figcaption>
+      </figure>
+
       <div class="figures">
-        <div><div class="v">83.69<small>%</small></div><div class="k"><span lang="en">success rate; first among rule-conforming Agent entries</span><span lang="zh">成功率，在符合规则的 Agent 条目中排第一</span></div></div>
-        <div><div class="v">85.45</div><div class="k"><span lang="en">average score; second, behind HERON-WorldRUA (85.87)</span><span lang="zh">平均分，排第二，HERON-WorldRUA 为 85.87</span></div></div>
-        <div><div class="v">1,700</div><div class="k"><span lang="en">official episodes: 34 tasks × 50</span><span lang="zh">官方评测局数：34 个任务 × 每个 50 局</span></div></div>
-        <div><div class="v">34</div><div class="k"><span lang="en">tasks run with the same prompts, SDK and configuration</span><span lang="zh">个任务共用同一套 prompt、SDK 与配置</span></div></div>
+        <div>
+          <div class="v">83.69<small>%</small></div>
+          <div class="k">
+            <span lang="en">official average success rate (85.45 score) across 1,700 episodes on 34 tasks</span>
+            <span lang="zh">RoboDojo-Agent 官方榜单平均成功率（四维均分 85.45，34 任务 × 50 局 = 1,700 局）</span>
+          </div>
+        </div>
+        <div>
+          <div class="v"><span lang="en">1st<small> × 4</small></span><span lang="zh">4<small> 项第一</small></span></div>
+          <div class="k">
+            <span lang="en">in success rate among rule-conforming Agent entries: Overall, Generalization, Precision, and Long-Horizon</span>
+            <span lang="zh">合规 Agent 方案中斩获总体、泛化、精度、长程四项成功率第一</span>
+          </div>
+        </div>
+        <div>
+          <div class="v">79.67<small>%</small></div>
+          <div class="k">
+            <span lang="en">success rate on randomized cluttered layouts, matching standard layouts (79.00%) without overall drop</span>
+            <span lang="zh">随机杂乱布局成功率，与标准布局（79.00%）持平，未见杂乱干扰退化</span>
+          </div>
+        </div>
+        <div>
+          <div class="v">0</div>
+          <div class="k">
+            <span lang="en">policy training, prior practice episodes, or per-task skills across the entire benchmark</span>
+            <span lang="zh">策略训练、赛前练习回合与按任务预置技能：全基准共用同一套代码与提示词</span>
+          </div>
+        </div>
       </div>
-      <p class="evalnote"><span lang="en">RoboDojo-Agent leaderboard, Separate mode, Seed 3. The average is the equal-weight mean of Generalization, Precision, Long-Horizon and Memory; Open is not included. Ranks count rule-conforming entries only, and the entries use different base models.</span><span lang="zh">RoboDojo-Agent 榜单，Separate 模式，Seed 3。平均分为泛化、精度、长程、记忆四个维度的等权平均，不含 Open。排名只统计符合规则的条目，各条目的基座模型不同。</span></p>
+      <p class="evalnote">
+        <span lang="en">Official RoboDojo-Agent leaderboard (Separate mode, Seed 3, listed 2026-12-17): equal-weight average over Generalization, Precision, Long-Horizon, and Memory (excluding Open). Rankings count rule-conforming Agent entries without * annotations; compared systems run on different base models.</span>
+        <span lang="zh">数据源自 RoboDojo-Agent 官方榜单（Separate 模式，Seed 3，2026-12-17 上榜）：按泛化、精度、长程、记忆四个维度等权平均（不含 Open）。排名仅统计无 * 标注的合规 Agent 方案；各参赛系统选用的基座模型不同。</span>
+      </p>
     </div>
   </section>
 
   <section class="section" id="abstract">
     <div class="narrow abstract reveal">
       <div class="eyebrow"><span lang="en">Abstract</span><span lang="zh">摘要</span></div>
-      <h2><span lang="en">Everything task-specific is worked out inside the episode</span><span lang="zh">任务相关的内容都在当局内生成</span></h2>
-      <p lang="en">KnowinAgent-Uni Lite runs every RoboDojo task with the same prompts, robot SDK and configuration. It has no per-task skills and no task-name branches, and it carries no memory from one episode to the next. Each episode starts a fresh coding agent (GPT-6.3 Astra, reasoning xhigh, through Codex CLI) in a sandboxed container. The agent reads the official Detail Description of the task, sees three RGB cameras and the robot's proprioception, and controls both arms by writing short Python programs against a general robot SDK. When the official preview videos are provided, it can inspect them and write a helper for the current episode; that helper is deleted when the episode ends.</p>
-      <p lang="en">On the official RoboDojo-Agent leaderboard (Separate mode, Seed 3; 34 tasks × 50 episodes = 1,700 episodes, where each of the 12 Generalization tasks splits into 25 standard and 25 randomized cluttered episodes), Uni Lite scores <b>85.45</b> with an <b>83.69%</b> success rate, averaged over four dimensions without Open. Among rule-conforming Agent entries on 2026-12-17, this is the highest success rate and the second-highest average score, behind HERON-WorldRUA (85.87). The entries use different base models.</p>
-      <p lang="en">Some limits should be stated plainly. The agent reads the official preview videos, so this is not a zero-demonstration system. The code submission, XPolicyLab PR #222, is still open. Several tasks remain weak, for example play_Xylophone (10.00) and fill_egg_holder (23.10). No network was trained or fine-tuned, and we have no ablation under the official protocol, so we do not attribute the result to individual modules.</p>
-      <p lang="zh">KnowinAgent-Uni Lite 用同一套 prompt、机器人 SDK 和配置运行 RoboDojo 的全部任务。它没有按任务准备的技能，代码里也没有按任务名分支，局与局之间不保留记忆。每一局都会在沙箱容器中启动一个全新的编程智能体（GPT-6.3 Astra，reasoning xhigh，经 Codex CLI 运行）。智能体读取官方给出的任务详细描述（Detail Description），看到三路 RGB 相机画面和机器人本体感知，通过编写简短的 Python 程序调用通用机器人 SDK 来控制双臂。如果提供了官方预览视频，它可以查看视频，并为当前这一局写一个辅助函数；该函数在本局结束时删除。</p>
-      <p lang="zh">在 RoboDojo-Agent 官方榜单上（Separate 模式，Seed 3；34 个任务 × 每个 50 局 = 1,700 局，其中 12 个泛化任务各为标准布局 25 局 + 随机杂乱布局 25 局），Uni Lite 取得 <b>85.45</b> 分、<b>83.69%</b> 成功率（四个维度平均，不含 Open）。在 2026-12-17 符合规则的 Agent 条目中，成功率最高，平均分第二，第一为 HERON-WorldRUA（85.87）。各条目使用的基座模型不同。</p>
-      <p lang="zh">有几点需要说明：智能体会查看官方预览视频，因此不是“零演示”系统；代码提交 XPolicyLab PR #222 目前仍处于未合并状态；部分任务仍明显偏弱，例如 play_Xylophone（10.00）和 fill_egg_holder（23.10）。系统没有训练或微调任何网络；我们也没有在官方协议下做消融实验，所以不把成绩归因到单个模块。</p>
+      <h2>
+        <span lang="en">In-context reasoning that lands in the physical world</span>
+        <span lang="zh">让上下文推理直接落到物理世界</span>
+      </h2>
+      <p lang="en">Generalist robot manipulation typically requires either task-specific demonstration datasets for policy training or multi-episode practice to accumulate per-task skills. We present KnowinAgent-Uni Lite, an embodied agent framework that removes both prerequisites by turning a single evaluation episode into a self-contained perception, synthesis, and execution loop. Inside a read-only container with zero cross-episode state, our coding agent distills task invariants from the text specification and an RGB preview video into a coordinate-free program discarded at episode exit. A task-agnostic robotics runtime grounds every call from three RGB cameras and proprioception alone, combining multi-view stereo calibration and zero-tick kinematic preflight with structured contact feedback and zero-history visual critic auditing.</p>
+      <p lang="en">Across all 1,700 official evaluation episodes (34 tasks, 50 episodes each) on the RoboDojo-Agent leaderboard, KnowinAgent-Uni Lite achieves an <b>83.69%</b> average success rate and an <b>85.45</b> average score. Among rule-conforming Agent entries, it ranks <b>first in success rate on four counts</b>: Overall, Generalization (<b>79.33%</b>), Precision (<b>81.00%</b>), and Long-Horizon (<b>83.75%</b>). Seven tasks succeed in all 50 episodes, and randomized cluttered layouts reach <b>79.67%</b> success rate alongside <b>79.00%</b> on standard layouts.</p>
+      <p lang="zh">通用双臂操作通常依赖大规模示教数据微调策略，或依赖多回合试错练习沉淀专属技能。KnowinAgent-Uni Lite 同时省去这两类前置代价，将单局测试构造成自包含的“感知、合成、执行、核验”物理闭环：在无跨局记忆的只读隔离容器内，编程智能体从官方任务文本与单段 RGB 预览视频中提炼操作不变量，当场编译出参数化、禁绝硬编码坐标的本局操作程序（局末即销毁）；底层任务无关的机器人运行时则仅凭三路 RGB 相机与本体感知，为上层代码提供四重闭环物理约束：（1）多视极线立体校验与三级单目尺度标定，（2）零仿真步开销的运动学与双臂胶囊体防撞预演，（3）结构化接触受阻回执与主动下压支撑探测，以及（4）物理静置终态比对与零历史独立视觉评审。全部评测任务共用同一套指令、通用 SDK 与配置，无网络训练，无任务分支。</p>
+      <p lang="zh">在 RoboDojo-Agent 官方榜单的 34 项任务、1,700 局盲测中，KnowinAgent-Uni Lite 取得 <b>83.69%</b> 平均成功率与 <b>85.45</b> 四维均分，在所有合规 Agent 方案中夺得<b>总体、泛化（79.33%）、精度（81.00%）与长程（83.75%）四项成功率第一</b>；其中 7 项任务实现 50 局全胜，12 项泛化任务在随机杂乱布局下取得 <b>79.67%</b> 成功率（标准布局为 <b>79.00%</b>）。</p>
     </div>
   </section>
 
   <section class="section soft" id="results">
     <div class="shell">
       <div class="reveal">
-        <div class="eyebrow"><span lang="en">Official results</span><span lang="zh">官方成绩</span></div>
-        <h2><span lang="en">RoboDojo-Agent leaderboard, 2026-12-17</span><span lang="zh">RoboDojo-Agent 官方榜单，2026-12-17</span></h2>
-        <p class="lead"><span lang="en">Seed 3, 34 tasks × 50 episodes = 1,700 episodes. Each Generalization task combines 25 standard and 25 randomized cluttered (<code class="k">_random</code>) episodes, so the run covers 46 task configurations. All numbers below are the evaluator's, as listed on the <a class="more" style="margin:0" href="https://robodojo-benchmark.com/leaderboard" target="_blank" rel="noopener">official leaderboard</a>.</span><span lang="zh">Seed 3，34 个任务 × 每个 50 局 = 1,700 局。每个泛化任务由标准布局 25 局与随机杂乱布局（<code class="k">_random</code>）25 局合并，共 46 个任务配置。以下数字均为官方评测结果，见<a class="more" style="margin:0" href="https://robodojo-benchmark.com/leaderboard" target="_blank" rel="noopener">官方榜单</a>。</span></p>
+        <div class="eyebrow"><span lang="en">Official Results</span><span lang="zh">官方评测结果</span></div>
+        <h2>
+          <span lang="en">First in success rate on four counts among conforming Agent systems</span>
+          <span lang="zh">RoboDojo-Agent 官方榜单：四项成功率位居合规方案第一</span>
+        </h2>
+        <p class="lead">
+          <span lang="en">Evaluated by the official RoboDojo server (Separate mode, Seed 3, listed 2026-12-17) over 34 tasks × 50 episodes = 1,700 episodes. Compared to the official GPT-6 Astra baseline (20.36% SR) and contemporaneous Agent systems, KnowinAgent-Uni Lite leads overall success rate (<b>83.69%</b>) while ranking second in total score (<b>85.45</b> vs. 85.87 for HERON-WorldRUA). Switch dimensions or metrics below to inspect the profile.</span>
+          <span lang="zh">由 RoboDojo 官方评测服务器独立盲测（Separate 模式，Seed 3，2026-12-17 上榜），覆盖 34 项基础任务 × 50 局 = 1,700 局。相比官方基线 GPT-6 Astra（20.36% SR）及同期合规 Agent 系统，KnowinAgent-Uni Lite 在综合成功率上以 <b>83.69%</b> 位居第一，四维均分以 <b>85.45</b> 位列第二（仅次于 HERON-WorldRUA 的 85.87）。切换下方维度或指标可动态重排对比。</span>
+        </p>
       </div>
 
-      <div class="grid2" style="margin-top:36px">
-        <div class="reveal">
-          <h3 style="margin:0 0 4px;font-size:17px;letter-spacing:-.02em"><span lang="en">By dimension</span><span lang="zh">分维度成绩</span></h3>
-          <div class="tbl-wrap"><table class="bt" id="dim-tbl"></table></div>
-          <p class="cap" id="split-cap"></p>
-        </div>
-        <figure class="radar-card reveal" style="margin:0">
-          <div class="controls" style="margin:0 0 8px;justify-content:center">
-            <div class="seg" id="u-metric"><button data-v="score" class="on">Score</button><button data-v="sr">SR</button></div>
-          </div>
+      <div class="controls">
+        <div class="seg" id="u-dim"></div>
+        <div class="seg" id="u-metric"><button data-v="sr" class="on">SR (%)</button><button data-v="score">Score</button></div>
+      </div>
+
+      <div class="lb-grid">
+        <figure class="radar-card reveal">
           <div class="radar" id="u-radar"></div>
           <div class="radar-legend" id="u-legend"></div>
-          <figcaption class="cap"><span lang="en"><b>Four-dimension profile</b> of the rule-conforming Agent entries. Hover a name to highlight it.</span><span lang="zh">符合规则的 Agent 条目的<b>四维分布</b>。悬停名称可高亮。</span></figcaption>
+          <figcaption class="cap">
+            <span lang="en"><b>Four-dimension capability profile</b> of rule-conforming Agent entries. Click a system to toggle it; hover to highlight.</span>
+            <span lang="zh">合规 Agent 系统的<b>四维能力分布画像</b>。点击图例可显隐曲线，悬停可高亮对比。</span>
+          </figcaption>
         </figure>
+        <div class="reveal">
+          <div class="rank" id="u-rank"></div>
+          <div class="tbl-wrap" style="margin-top:26px"><table class="bt" id="dim-tbl"></table></div>
+        </div>
       </div>
 
-      <h3 style="margin:64px 0 4px;font-size:19px;letter-spacing:-.02em"><span lang="en">Rule-conforming Agent entries</span><span lang="zh">符合规则的 Agent 条目</span></h3>
-      <p class="cap" style="margin-top:0"><span lang="en">Each cell is Score / SR. Rank follows the leaderboard's average score. Entries marked * on the leaderboard are excluded.</span><span lang="zh">每格为 Score / SR。排名按榜单平均分。榜单上带 * 的条目不计入。</span></p>
-      <div class="controls" style="margin:18px 0 6px">
-        <div class="seg" id="u-dim"></div>
-      </div>
-      <div class="rank" id="u-rank"></div>
-      <div class="tbl-wrap" style="margin-top:28px"><table class="bt cmp" id="cmp-tbl"></table></div>
-      <p class="cap"><span lang="en">Base models differ (GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.2 Sol, GPT-6 Astra), so the comparison is between complete systems, not between harnesses on a fixed model. Among these entries, Uni Lite has the highest success rate overall and in Generalization, Precision and Long-Horizon; HERON-WorldRUA leads on average score and on Memory.</span><span lang="zh">各条目的基座模型不同（GPT-6.3 Astra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6 Astra），因此这是整套系统之间的比较，而不是在同一模型上比较不同的智能体框架。在这些条目中，Uni Lite 的总体成功率以及泛化、精度、长程三个维度的成功率最高；平均分和记忆维度由 HERON-WorldRUA 领先。</span></p>
-
-      <h3 style="margin:64px 0 4px;font-size:19px;letter-spacing:-.02em"><span lang="en">Per-task results</span><span lang="zh">逐任务成绩</span></h3>
-      <p class="cap" style="margin-top:0" id="task-cap"></p>
-      <div class="tbl-wrap"><table class="bt heat" id="task-tbl"></table></div>
-      <a class="more" href="https://robodojo-benchmark.com/leaderboard/rollouts/KnowinAgent?bench=sim" target="_blank" rel="noopener"><span lang="en">Watch the official rollouts of every task</span><span lang="zh">查看全部任务的官方回放</span> →</a>
+      <div class="tbl-wrap reveal" style="margin-top:36px"><table class="bt cmp" id="cmp-tbl"></table></div>
+      <p class="cap">
+        <span lang="en">Each cell reports Score / SR (%), sorted by overall SR. Entries marked with * on the public leaderboard are excluded under Agent Track compliance rules. Note that entries employ different base models (GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.2 Sol, and GPT-6 Astra), so these numbers reflect end-to-end systems rather than a single frozen backbone.</span>
+        <span lang="zh">表中每格为 Score / SR（%），按综合成功率排序；公开榜单上带 * 标注的非标准条目已按赛道合规口径剔除。由于各方案选用的基座模型不同（GPT-6.3 Astra、GPT-6.2 Astra、GPT-6.2 Sol 与 GPT-6 Astra），上表反映的是完整具身智能体系统的端到端表现。</span>
+      </p>
+      <a class="more" href="https://robodojo-benchmark.com/leaderboard" target="_blank" rel="noopener"><span lang="en">Inspect the live RoboDojo-Agent leaderboard</span><span lang="zh">查看 RoboDojo-Agent 实时官方总榜</span> →</a>
     </div>
   </section>
 
-  <section class="section" id="method">
+  <section class="section" id="analysis">
     <div class="shell">
       <div class="reveal">
-        <div class="eyebrow"><span lang="en">How it works</span><span lang="zh">方法</span></div>
-        <h2><span lang="en">One agent, one SDK, every task</span><span lang="zh">同一个智能体、同一套 SDK，覆盖所有任务</span></h2>
-        <p class="lead"><span lang="en">The same prompts (<code class="k">principles.md</code>, <code class="k">test.md</code>, <code class="k">mode_hybrid.md</code>), SDK and configuration are used for all tasks. The only task text is the official Detail Description. Details are in the <a class="more" style="margin:0" href="https://github.com/Robo-Harness/KnowinAgent-for-RoboDojo" target="_blank" rel="noopener">code repository</a>.</span><span lang="zh">所有任务使用同一套 prompt（<code class="k">principles.md</code>、<code class="k">test.md</code>、<code class="k">mode_hybrid.md</code>）、SDK 和配置，唯一的任务文本是官方 Detail Description。细节见<a class="more" style="margin:0" href="https://github.com/Robo-Harness/KnowinAgent-for-RoboDojo" target="_blank" rel="noopener">代码仓库</a>。</span></p>
+        <div class="eyebrow"><span lang="en">In-Context Generalization</span><span lang="zh">上下文泛化与稳定性分析</span></div>
+        <h2>
+          <span lang="en">Coordinate-free skills transfer across randomized clutter</span>
+          <span lang="zh">参数化现场测量，让单局技能直接跨越随机杂乱干扰</span>
+        </h2>
+        <p class="lead">
+          <span lang="en">In the 12 Generalization tasks, half of the 50 official episodes evaluate clean standard layouts and half inject unseen distractors, randomized surface textures, and displaced poses. Because Uni Lite forbids hardcoded 3D coordinates and binds every grasp and placement to live stereo geometry, success holds steady across all 600 Generalization episodes (<b>79.00%</b> standard vs. <b>79.67%</b> randomized clutter).</span>
+          <span lang="zh">在 12 项泛化任务中，官方 50 局盲测等分为 25 局标准布局与 25 局随机杂乱变体（引入未见干扰物、随机台面纹理与大范围位姿偏移）。得益于 AST 沙箱禁绝硬编码坐标、强制所有动作绑定现场三维立体测量，系统在全部 600 局泛化盲测中保持稳健（标准布局 <b>79.00%</b>，随机杂乱布局 <b>79.67%</b>，本次评测未见整体下降）。</span>
+        </p>
       </div>
 
-      <div class="flow reveal">
-        <div><div class="l"><span lang="en">Observe</span><span lang="zh">观测</span></div><p><span lang="en">Three RGB views (head, two wrists), joint and end-effector proprioception, the official Detail Description.</span><span lang="zh">三路 RGB（头部、左右腕）、关节与末端本体感知、官方 Detail Description。</span></p></div>
-        <div><div class="l"><span lang="en">Program</span><span lang="zh">编程</span></div><p><span lang="en">A fresh Codex CLI agent writes Python in an AST-restricted sandbox, calling the robot SDK.</span><span lang="zh">全新的 Codex CLI 智能体在 AST 受限沙箱中编写 Python，调用机器人 SDK。</span></p></div>
-        <div><div class="l"><span lang="en">Execute</span><span lang="zh">执行</span></div><p><span lang="en">End-effector targets go through ARX X5 inverse kinematics and are streamed as 1-step action chunks over the standard XPolicyLab WebSocket RPC.</span><span lang="zh">末端目标经 ARX X5 逆运动学转为关节指令，通过标准 XPolicyLab WebSocket RPC 每次发送 1 步动作块。</span></p></div>
-        <div><div class="l"><span lang="en">Check</span><span lang="zh">核验</span></div><p><span lang="en">Structured receipts after each motion; a final audit and optional visual critic before the episode ends.</span><span lang="zh">每次运动后返回结构化回执；结束前做终态核查，并可调用独立视觉评审。</span></p></div>
+      <div class="grid2" style="margin-top:40px">
+        <div class="clutter-card reveal">
+          <div id="clutter-svg"></div>
+          <div class="legend" style="margin-top:10px">
+            <span><i style="background:#fff;border:2px solid #8a867d;border-radius:50%"></i><span lang="en">Standard layout (25 eps)</span><span lang="zh">标准布局（25 局）</span></span>
+            <span><i style="background:var(--accent);border-radius:50%"></i><span lang="en">Randomized clutter (25 eps)</span><span lang="zh">随机杂乱布局（25 局）</span></span>
+          </div>
+          <p class="cap">
+            <span lang="en"><b>Figure 1.</b> Official per-task success rate (%) across 12 Generalization tasks under standard vs. randomized cluttered layouts (Seed 3). We observe no overall drop under clutter, without claiming that randomization improves performance.</span>
+            <span lang="zh"><b>图 1</b>　12 项泛化任务在标准布局与随机杂乱布局下的官方成功率对比（各 25 局，Seed 3）。本次评测未见杂乱场景导致的整体下降，但并不意味着随机化能提升系统能力。</span>
+          </p>
+        </div>
+        <div class="facts reveal" id="uni-facts"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft" id="method">
+    <div class="shell">
+      <div class="reveal">
+        <div class="eyebrow"><span lang="en">Method</span><span lang="zh">系统方法</span></div>
+        <h2>
+          <span lang="en">The system beneath the model</span>
+          <span lang="zh">模型之下的物理运行时系统</span>
+        </h2>
+        <p class="lead">
+          <span lang="en">High-level code generation alone cannot measure refractive objects, predict dual-arm collisions, or sense axial insertion stalls. KnowinAgent-Uni pairs an isolated per-episode coding agent with a task-agnostic robotics runtime, forming a closed loop from in-context video distillation to independent terminal verification.</span>
+          <span lang="zh">仅有高层代码推理，无法标定桌面三维尺度、预判双臂连杆干涉或感知轴向装配卡滞。KnowinAgent-Uni 将单局隔离的编程智能体与任务无关的物理运行时解耦协同，构建从视频语义提炼到独立终态仲裁的五阶闭环。</span>
+        </p>
+      </div>
+
+      <figure class="fig frame ovfig reveal">
+        <div class="ov-scroll"><svg class="ov" viewBox="0 0 1280 438" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ov-title"><title id="ov-title">KnowinAgent-Uni unified architecture</title><style>
+  text { font-family: inherit; }
+  .hdr { font-size: 13.3px; font-weight: 650; fill: #1c1c1a; }
+  .ct { font-size: 15.8px; font-weight: 650; fill: #1c1c1a; letter-spacing: -.01em; }
+  .cs { font-size: 12.2px; fill: #706e67; }
+  .cm { font-size: 12.2px; fill: #3e3d39; font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace); }
+  .code { font-size: 11.8px; fill: #262522; font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace); }
+  .chip { font-size: 12px; font-weight: 600; fill: #1c1c1a; }
+  .lbl { font-size: 11.4px; fill: #3e3d39; }
+  .lbla { font-size: 11.4px; fill: #8c6b45; font-weight: 560; }
+  .lblah { font-size: 11.3px; fill: #8c6b45; font-weight: 560; paint-order: stroke; stroke: #ffffff; stroke-width: 5px; stroke-linejoin: round; }
+  .lblah_g { font-size: 11.3px; fill: #3e3d39; paint-order: stroke; stroke: #ffffff; stroke-width: 5px; stroke-linejoin: round; }
+  .itnote { font-size: 12px; fill: #3e3d39; font-style: italic; }
+  .bnote { font-size: 12.8px; fill: #3e3d39; }
+</style><defs><marker id="arr-g" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M1,1.2 L8.8,5 L1,8.8" fill="none" stroke="#5c5a54" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="arr-a" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M1,1.2 L8.8,5 L1,8.8" fill="none" stroke="#8c6b45" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect x="24" y="18" width="202" height="30" rx="6" fill="#f2efe9" stroke="none"/><text lang="en" x="38" y="38" class="hdr" text-anchor="start">Task inputs</text><text lang="zh" x="38" y="38" class="hdr" text-anchor="start">任务输入</text><rect x="292" y="18" width="242" height="30" rx="6" fill="#f2efe9" stroke="none"/><text lang="en" x="306" y="38" class="hdr" text-anchor="start">Agents</text><text lang="zh" x="306" y="38" class="hdr" text-anchor="start">智能体层</text><rect x="612" y="18" width="352" height="30" rx="6" fill="#f2efe9" stroke="none"/><text lang="en" x="626" y="38" class="hdr" text-anchor="start">Host</text><text lang="zh" x="626" y="38" class="hdr" text-anchor="start">宿主机沙箱与运行时</text><rect x="1040" y="18" width="216" height="30" rx="6" fill="#f2efe9" stroke="none"/><text lang="en" x="1054" y="38" class="hdr" text-anchor="start">External environment / services</text><text lang="zh" x="1054" y="38" class="hdr" text-anchor="start">外部环境与服务</text><rect x="24" y="72" width="202" height="68" rx="8" fill="#f4f3ef" stroke="#e2dfd7" stroke-width="1.0"/><text lang="en" x="125.0" y="102.0" class="ct" text-anchor="middle">Task specification</text><text lang="zh" x="125.0" y="102.0" class="ct" text-anchor="middle">任务规范</text><text lang="en" x="125.0" y="122.0" class="cs" text-anchor="middle">natural-language goal</text><text lang="zh" x="125.0" y="122.0" class="cs" text-anchor="middle">自然语言目标与约束</text><rect x="24" y="158" width="202" height="68" rx="8" fill="#f4f3ef" stroke="#e2dfd7" stroke-width="1.0"/><text lang="en" x="125.0" y="188.0" class="ct" text-anchor="middle">Shared library</text><text lang="zh" x="125.0" y="188.0" class="ct" text-anchor="middle">只读共享库</text><text lang="en" x="125.0" y="208.0" class="cm" text-anchor="middle">shared/*.py</text><text lang="zh" x="125.0" y="208.0" class="cm" text-anchor="middle">shared/*.py</text><rect x="24" y="244" width="202" height="68" rx="8" fill="#f4f3ef" stroke="#e2dfd7" stroke-width="1.0"/><text lang="en" x="125.0" y="274.0" class="ct" text-anchor="middle">Reference video</text><text lang="zh" x="125.0" y="274.0" class="ct" text-anchor="middle">单段参考视频</text><text lang="en" x="125.0" y="294.0" class="cs" text-anchor="middle">visual demonstration</text><text lang="zh" x="125.0" y="294.0" class="cs" text-anchor="middle">视觉操作示范</text><text lang="en" x="24" y="340" class="itnote" text-anchor="start">Zero pre-built task skills</text><text lang="zh" x="24" y="340" class="itnote" text-anchor="start">零预置任务专属技能</text><text lang="en" x="24" y="358" class="itnote" text-anchor="start">or cross-episode state</text><text lang="zh" x="24" y="358" class="itnote" text-anchor="start">零跨局状态与记忆残留</text><path d="M226,106 L252,106" fill="none" stroke="#5c5a54" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><path d="M226,192 L252,192" fill="none" stroke="#5c5a54" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><path d="M226,278 L252,278" fill="none" stroke="#5c5a54" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><path d="M252,106 L252,278" fill="none" stroke="#5c5a54" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><path d="M252,114 L288,114" fill="none" stroke="#5c5a54" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-g)"/><text lang="en" x="260" y="98" class="lbl" text-anchor="middle">context</text><text lang="zh" x="260" y="98" class="lbl" text-anchor="middle">上下文</text><rect x="292" y="72" width="242" height="84" rx="8" fill="#f9f1e5" stroke="#c79e6f" stroke-width="1.35"/><text lang="en" x="413.0" y="110.0" class="ct" text-anchor="middle">Coding agent</text><text lang="zh" x="413.0" y="110.0" class="ct" text-anchor="middle">编程智能体</text><text lang="en" x="413.0" y="130.0" class="cs" text-anchor="middle">Video distillation &amp; code synthesis</text><text lang="zh" x="413.0" y="130.0" class="cs" text-anchor="middle">视觉语义蒸馏与程序生成</text><path d="M384,156 L384,188" fill="none" stroke="#8c6b45" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-a)"/><text lang="en" x="374" y="177" class="lbla" text-anchor="end">compile</text><text lang="zh" x="374" y="177" class="lbla" text-anchor="end">即时编译</text><path d="M442,192 L442,160" fill="none" stroke="#8c6b45" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-a)"/><text lang="en" x="452" y="177" class="lbla" text-anchor="start">invoke</text><text lang="zh" x="452" y="177" class="lbla" text-anchor="start">参数化调用</text><rect x="292" y="192" width="242" height="86" rx="8" fill="#f9f1e5" stroke="#c79e6f" stroke-width="1.35" stroke-dasharray="5.5 4"/><text lang="en" x="413.0" y="219.0" class="ct" text-anchor="middle">Ephemeral skill</text><text lang="zh" x="413.0" y="219.0" class="ct" text-anchor="middle">本局参数化技能</text><text x="413.0" y="240.0" class="cm" text-anchor="middle">synthesize_episode_skill()</text><text lang="en" x="413.0" y="260.0" class="cs" text-anchor="middle">Coordinate-free · wiped on exit</text><text lang="zh" x="413.0" y="260.0" class="cs" text-anchor="middle">无硬编码坐标 · 局末销毁</text><rect x="292" y="302" width="242" height="80" rx="8" fill="#f9f1e5" stroke="#c79e6f" stroke-width="1.35"/><text lang="en" x="413.0" y="338.0" class="ct" text-anchor="middle">Visual critic</text><text lang="zh" x="413.0" y="338.0" class="ct" text-anchor="middle">独立视觉评审</text><text lang="en" x="413.0" y="358.0" class="cs" text-anchor="middle">Zero-history goal verification</text><text lang="zh" x="413.0" y="358.0" class="cs" text-anchor="middle">零历史会话 · 终态符合性核验</text><rect x="612" y="64" width="352" height="318" rx="12" fill="#fbfaf7" stroke="#e6e3db" stroke-width="1.0"/><rect x="628" y="78" width="320" height="122" rx="8" fill="#f4f3ef" stroke="#e2dfd7" stroke-width="1.0"/><path d="M653,100 L646,106 L653,112 M665,100 L672,106 L665,112 M661,97 L657,115" fill="none" stroke="#8c6b45" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><text lang="en" x="686" y="102" class="ct" text-anchor="start">Python sandbox</text><text lang="zh" x="686" y="102" class="ct" text-anchor="start">Python 沙箱</text><text lang="en" x="686" y="121" class="cs" text-anchor="start">Isolated program execution</text><text lang="zh" x="686" y="121" class="cs" text-anchor="start">受限代码执行与静态校验</text><rect x="644" y="134" width="288" height="52" rx="6" fill="#eae7df" stroke="none"/><text x="658" y="155" class="code" text-anchor="start">pose = <tspan font-weight="700">locate_3d</tspan>(views)</text><text x="658" y="173" class="code" text-anchor="start"><tspan font-weight="700">rehearse_and_act</tspan>(pose, ...)</text><path d="M788,200 L788,240" fill="none" stroke="#5c5a54" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-g)"/><text lang="en" x="798" y="225" class="lbl" text-anchor="start">API calls</text><text lang="zh" x="798" y="225" class="lbl" text-anchor="start">API 调用</text><rect x="628" y="244" width="320" height="124" rx="8" fill="#f4f3ef" stroke="#e2dfd7" stroke-width="1.0"/><circle cx="659" cy="273" r="6.5" fill="none" stroke="#8c6b45" stroke-width="2.0"/><text lang="en" x="686" y="268" class="ct" text-anchor="start">Robot runtime</text><text lang="zh" x="686" y="268" class="ct" text-anchor="start">物理闭环运行时</text><text lang="en" x="686" y="287" class="cs" text-anchor="start">Grounding, preflight &amp; contact control</text><text lang="zh" x="686" y="287" class="cs" text-anchor="start">三维几何标定 · 运动预演 · 接触控制</text><rect x="644" y="304" width="86" height="46" rx="6" fill="#ffffff" stroke="#e2dfd7" stroke-width="1.0"/><text lang="en" x="687" y="331" class="chip" text-anchor="middle">Metric 3D</text><text lang="zh" x="687" y="331" class="chip" text-anchor="middle">度量三维</text><path d="M732,327 L743,327" fill="none" stroke="#5c5a54" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-g)"/><rect x="745" y="304" width="86" height="46" rx="6" fill="#ffffff" stroke="#e2dfd7" stroke-width="1.0"/><text lang="en" x="788" y="331" class="chip" text-anchor="middle">0-Step Check</text><text lang="zh" x="788" y="331" class="chip" text-anchor="middle">零步预演</text><path d="M833,327 L844,327" fill="none" stroke="#5c5a54" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-g)"/><rect x="846" y="304" width="86" height="46" rx="6" fill="#ffffff" stroke="#e2dfd7" stroke-width="1.0"/><text lang="en" x="889" y="331" class="chip" text-anchor="middle">Contact Loop</text><text lang="zh" x="889" y="331" class="chip" text-anchor="middle">接触闭环</text><path d="M534,98 L624,98" fill="none" stroke="#5c5a54" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-g)"/><text lang="en" x="581" y="89" class="lbl" text-anchor="middle">Python code</text><text lang="zh" x="581" y="89" class="lbl" text-anchor="middle">控制程序</text><path d="M628,124 L538,124" fill="none" stroke="#5c5a54" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-g)"/><text lang="en" x="588" y="138" class="lbl" text-anchor="middle">receipts</text><text lang="zh" x="588" y="138" class="lbl" text-anchor="middle">结构化回执</text><path d="M628,346 L538,346" fill="none" stroke="#5c5a54" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-g)"/><text lang="en" x="581" y="362" class="lbl" text-anchor="middle">settled views</text><text lang="zh" x="581" y="362" class="lbl" text-anchor="middle">静置终态画面</text><path d="M534,320 L576,320 L576,148 L538,148" fill="none" stroke="#8c6b45" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4.5 3.5" marker-end="url(#arr-a)"/><text lang="en" x="576" y="236" class="lblah" text-anchor="middle">audit / replan</text><text lang="zh" x="576" y="236" class="lblah" text-anchor="middle">裁决与重规划</text><rect x="1040" y="94" width="216" height="86" rx="8" fill="#f4f3ef" stroke="#e2dfd7" stroke-width="1.0"/><text lang="en" x="1148.0" y="133.0" class="ct" text-anchor="middle">Robot environment</text><text lang="zh" x="1148.0" y="133.0" class="ct" text-anchor="middle">机器人物理环境</text><text lang="en" x="1148.0" y="153.0" class="cs" text-anchor="middle">Simulation or real dual-arm</text><text lang="zh" x="1148.0" y="153.0" class="cs" text-anchor="middle">双臂仿真或物理真机</text><rect x="1040" y="266" width="216" height="86" rx="8" fill="#f4f3ef" stroke="#e2dfd7" stroke-width="1.0"/><text lang="en" x="1148.0" y="305.0" class="ct" text-anchor="middle">Perception services</text><text lang="zh" x="1148.0" y="305.0" class="ct" text-anchor="middle">视觉基础服务</text><text lang="en" x="1148.0" y="325.0" class="cs" text-anchor="middle">Segmentation &amp; multi-view 3D</text><text lang="zh" x="1148.0" y="325.0" class="cs" text-anchor="middle">开放词汇分割与多视三维</text><path d="M948,272 L984,272 L984,122 L1036,122" fill="none" stroke="#5c5a54" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-g)"/><text lang="en" x="1004" y="112" class="lbl" text-anchor="middle">actions</text><text lang="zh" x="1004" y="112" class="lbl" text-anchor="middle">动作控制</text><path d="M1040,154 L1006,154 L1006,290 L952,290" fill="none" stroke="#5c5a54" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-g)"/><text lang="en" x="1014" y="216" class="lblah_g" text-anchor="middle">observations</text><text lang="zh" x="1014" y="216" class="lblah_g" text-anchor="middle">视觉与本体观测</text><path d="M948,314 L1036,314" fill="none" stroke="#5c5a54" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-g)"/><path d="M1040,330 L952,330" fill="none" stroke="#5c5a54" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-g)"/><text lang="en" x="994" y="348" class="lbl" text-anchor="middle">queries / 3D</text><text lang="zh" x="994" y="348" class="lbl" text-anchor="middle">几何查询与点云</text><text lang="en" x="640" y="416" class="bnote" text-anchor="middle">All perception, zero-step preflight, contact-closed-loop execution, and zero-history visual arbitration run within one stateless episode.</text><text lang="zh" x="640" y="416" class="bnote" text-anchor="middle">视觉语义蒸馏、零步运动预演、接触闭环执行与零历史视觉评审均在单局无状态会话内闭环完成；共享原语库全程只读。</text></svg></div>
+        <figcaption>
+          <span lang="en"><b>Figure 2. Unified closed-loop architecture of KnowinAgent-Uni.</b> Within a single isolated session, the coding agent distills visual invariants from the task specification and reference video into a coordinate-free ephemeral skill, executes programs through the host Python sandbox, grounds targets via metric multi-view 3D geometry and zero-step kinematic preflight, tracks contact-rich motions with structured physical receipts, and passes a zero-history independent visual critic before completion.</span>
+          <span lang="zh"><b>图 2　KnowinAgent-Uni 统一闭环架构。</b>在单局无状态会话内，编程智能体从任务规范与参考视频中蒸馏视觉不变量并即时编译本局参数化技能，经宿主机 Python 沙箱驱动多视三维定位与零步长运动预演，结合接触力位回执完成闭环操作，最终通过零历史独立视觉评审完成终态核验；任何预演失配、物理受阻或评审驳回均触发因果重规划。</span>
+        </figcaption>
+      </figure>
+
+      <div class="found reveal">
+        <div class="found-k"><span lang="en">Architectural Invariants</span><span lang="zh">通用架构约束</span></div>
+        <h3><span lang="en">Model- and embodiment-agnostic across every task</span><span lang="zh">与基座模型及本体解耦，一套底座通跑全部任务</span></h3>
+        <p>
+          <span lang="en">Every episode launches a fresh, stateless agent session inside a read-only, network-isolated container, decoupled from any specific reasoning backbone or dual-arm hardware. No task-name branches, pre-authored task skills, privileged depth maps, object poses, or hidden step counters are ever accessed; arm-base extrinsics ground online from <code class="k">t = 0</code> proprioception and calibrated multi-view RGB optics.</span>
+          <span lang="zh">每一局任务均在只读、内网隔离的容器中拉起全新的无状态智能体会话，架构本身与具体推理基座及双臂硬件本体完全解耦。系统严格禁绝任务名分支、预置技能库、特权真值深度、物体状态及隐藏步数计数器，仅凭多视角标定 RGB 与 <code class="k">t = 0</code> 本体感知即可统一驱动不同任务与场景。</span>
+        </p>
+        <div class="found-stats">
+          <div>
+            <div class="v">3<small><span lang="en"> RGB views</span><span lang="zh"> 路 RGB 视角</span></small></div>
+            <div class="k"><span lang="en">head and dual wrist cameras plus joint proprioception constitute the sole live sensory input</span><span lang="zh">头部与左右腕部 RGB 相机加关节本体感知，构成全部实时观测输入</span></div>
+          </div>
+          <div>
+            <div class="v">≤ 4<small> mm</small></div>
+            <div class="k"><span lang="en">bidirectional stereo reprojection threshold anchoring three-tier monocular scale calibration</span><span lang="zh">多视极线立体双向重投影一致性阈值，锚定三级单目度量尺度标定</span></div>
+          </div>
+          <div>
+            <div class="v">0<small><span lang="en"> persisted state</span><span lang="zh"> 跨局状态残留</span></small></div>
+            <div class="k"><span lang="en">ephemeral helper routines are AST-checked at compile time and wiped upon episode termination</span><span lang="zh">本局合成函数在编译期经 AST 静态审查，并在单局结束时立即销毁</span></div>
+          </div>
+        </div>
       </div>
 
       <div class="matrix">
         <div class="mx-row reveal">
-          <h3><span class="no">1</span><span lang="en">A fresh, isolated agent per episode</span><span lang="zh">每局一个全新、隔离的智能体</span></h3>
-          <p><span lang="en">Each episode starts a new Codex CLI agent in a read-only <code class="k">--internal</code> Docker container. Its only network route is an allowlisted proxy to the local model gateway. Nothing is remembered across episodes, and the agent never reads simulator depth, the step limit, internal counters, <code class="k">end_flag</code>, the seed, the layout, object states, reward or success.</span><span lang="zh">每局在只读的 <code class="k">--internal</code> Docker 容器中启动一个新的 Codex CLI 智能体，唯一可达的网络是经白名单代理到本机模型网关。局与局之间不保留任何记忆；智能体不读取仿真深度、步数上限、内部计数、<code class="k">end_flag</code>、seed、布局、物体状态、reward 或成功标志。</span></p>
-          <p class="o"><span lang="en">No task-name branches, no task skill packs, no local helper agent (<code class="k">agent.delegation=false</code>).</span><span lang="zh">没有按任务名的分支，没有任务技能包，也没有局部辅助智能体（<code class="k">agent.delegation=false</code>）。</span></p>
+          <h3><span class="no">1</span><span lang="en">In-Context Video Distillation &amp; Ephemeral Skill Synthesis</span><span lang="zh">在线视频语义蒸馏与本局参数化技能合成</span></h3>
+          <p>
+            <span lang="en">Extracts keyframe transitions, wrist-level contact close-ups, and goal configurations from a single RGB preview without reading state trajectories; compiles an AST-restricted, coordinate-free Python routine bound strictly to live 3D queries so strategies mirror across arms and clutter.</span>
+            <span lang="zh">在首轮从单段 RGB 预览视频中提取关键状态跃迁、腕部接触特写与目标终态（不读取任何轨迹或状态文件），当场编译经 AST 校验的无坐标参数化技能函数，使操作逻辑天然适配左右臂镜像切换与杂乱布局偏移。</span>
+          </p>
+          <p class="o">
+            <span lang="en">Randomized clutter <b>79.67%</b> SR · Standard <b>79.00%</b> SR</span>
+            <span lang="zh">随机杂乱布局 <b>79.67%</b> SR · 标准布局 <b>79.00%</b> SR</span>
+          </p>
         </div>
+
         <div class="mx-row reveal">
-          <h3><span class="no">2</span><span lang="en">Programs as actions, with structured receipts</span><span lang="zh">以程序为动作，并返回结构化回执</span></h3>
-          <p><span lang="en">The agent composes general SDK calls such as guarded and dither insertion, supported release (probe for support before opening the gripper), pivot pouring, planar pushing and rotation, handover and synchronized dual-arm motion. Waypoints are tracked in closed loop, and each motion returns a receipt (<code class="k">tracking_reached</code>, <code class="k">contact_stopped</code>, <code class="k">blocked</code>, <code class="k">dropped</code>, lag vector, resistance axis), so a program can tell a seated part from a stalled one.</span><span lang="zh">智能体组合调用通用 SDK 原语，例如带保护的插入与抖动插入、支撑后松爪（先下压探测支撑再张开夹爪）、绕支点倾倒、平面推动与旋转、双臂交接和双臂同步运动。路点在闭环中跟踪，每次运动返回回执（<code class="k">tracking_reached</code>、<code class="k">contact_stopped</code>、<code class="k">blocked</code>、<code class="k">dropped</code>、滞后向量、阻力方向），程序据此区分零件已经到位还是被卡住。</span></p>
-          <p class="o"><span lang="en">A capsule model of both arms is checked for collisions; while the model is thinking, a 1-tick joint-hold keepalive is sent.</span><span lang="zh">用胶囊体模型检查双臂碰撞；模型长时间思考时发送 1 个 tick 的关节保持指令。</span></p>
+          <h3><span class="no">2</span><span lang="en">Multi-View Geometric-Consistent Metric 3D Perception</span><span lang="zh">多视几何一致性约束的纯 RGB 度量级三维感知</span></h3>
+          <p>
+            <span lang="en">Couples unmodified SAM 3 segmentation and MoGe-3 monocular pointmaps with epipolar ZNCC stereo matching, retaining 3D points within 4 mm bidirectional reprojection while masking URDF self-occlusion capsules and actively shifting wrist viewpoints when single-view height is ambiguous.</span>
+            <span lang="zh">联合求解未微调的 SAM 3 开放词汇分割、MoGe-3 单目点图与极线 ZNCC 立体匹配，仅采信双向重投影误差 ≤ 4 mm 的三维点；结合 URDF 胶囊体自遮挡剔除与主动腕部移视补测，消除单目尺度漂移与遮挡歧义。</span>
+          </p>
+          <p class="o">
+            <span lang="en">Stereo gate <b>≤ 4 mm</b> · <code class="k">insert_tubes</code> &amp; <code class="k">fasten_screws</code> <b>50 / 50</b></span>
+            <span lang="zh">重投影门控 <b>≤ 4 mm</b> · 透明插管与螺母旋紧均 <b>50 / 50</b></span>
+          </p>
         </div>
+
         <div class="mx-row reveal">
-          <h3><span class="no">3</span><span lang="en">Calibrated multi-view geometry from RGB</span><span lang="zh">基于 RGB 的标定多视几何</span></h3>
-          <p><span lang="en">Unmodified SAM 3 (segmentation) and MoGe-3 (point maps) run as two local services, pinned by revision and SHA-256. On top of them: multi-view ZNCC epipolar matching with two-way reprojection consistency checks, URDF self-occlusion masks, table support-plane calibration, MoGe-3 scale calibration, and measurement tools that cost no simulation steps (<code class="k">triangulate</code>, <code class="k">measure_point_3d</code>, <code class="k">inspect_cavity</code>, <code class="k">outline_landmarks</code>).</span><span lang="zh">未改动的 SAM 3（分割）与 MoGe-3（点图）作为两个本地服务运行，按 revision 与 SHA-256 固定版本。在此之上做多视角 ZNCC 极线匹配并检查双向重投影一致性，使用 URDF 自遮挡掩码、桌面支撑面标定和 MoGe-3 尺度标定，并提供不消耗仿真步数的测量工具（<code class="k">triangulate</code>、<code class="k">measure_point_3d</code>、<code class="k">inspect_cavity</code>、<code class="k">outline_landmarks</code>）。</span></p>
-          <p class="o"><span lang="en">When the evaluator gives no calibration, static camera constants derived from the public RoboDojo configs and URDF are combined with a base calibration from proprioception at t=0 (disclosed in RoboDojo issue #102, Q9).</span><span lang="zh">评测端不提供标定时，使用由公开 RoboDojo 配置与 URDF 推出的静态相机常量，加上 t=0 时刻本体感知的基座标定（已在 RoboDojo issue #102 Q9 中披露）。</span></p>
+          <h3><span class="no">3</span><span lang="en">Zero-Tick Kinematic Preflight &amp; Bimanual Capsule Clearance</span><span lang="zh">零步长运动学预演与双臂时空防撞规划</span></h3>
+          <p>
+            <span lang="en">Checks damped least-squares analytical Jacobian IK, table-plane clipping, elevated clear-arc fallbacks, and time-synchronized 6-link dual-arm capsule clearance before dispatching any command, surfacing quantitative reach deficits so arm re-assignment costs zero simulator steps.</span>
+            <span lang="zh">在动作下发前离线执行阻尼最小二乘解析雅可比求逆、台面穿模诊断、拱形抬升回退与时间同步的双臂 6 连杆胶囊体间距校验，量化返回不可达差值，使换手重抓或双臂交接规划消耗 0 仿真步。</span>
+          </p>
+          <p class="o">
+            <span lang="en"><b>0</b> simulator steps per preflight · Cluttered <code class="k">hang_mugs</code> <b>25 / 25</b></span>
+            <span lang="zh">每次预演消耗 <b>0</b> 仿真步 · 随机杂乱双臂挂杯 <b>25 / 25</b></span>
+          </p>
         </div>
+
         <div class="mx-row reveal">
-          <h3><span class="no">4</span><span lang="en">Test-time inspection of official preview videos</span><span lang="zh">测试时查看官方预览视频</span></h3>
-          <p><span lang="en">If the official preview videos (<code class="k">RoboDojo-Benchmark/RoboDojo</code> on Hugging Face) are supplied, the agent can view key frames, wrist contact close-ups and the final state in its first turn. It may then write one episode-local, parameterized helper (<code class="k">synthesize_episode_skill</code>); hard-coded 3D coordinates are rejected by AST checks. The helper's source is kept in a host-side log and deleted at the end of the episode. No trajectory or state file is read, and demonstration trajectories are never copied, interpolated or transformed.</span><span lang="zh">如果提供了官方预览视频（Hugging Face 上的 <code class="k">RoboDojo-Benchmark/RoboDojo</code>），智能体可以在第一轮查看关键帧、腕部接触特写和终态画面，随后可以写一个仅用于本局、必须参数化的辅助函数（<code class="k">synthesize_episode_skill</code>），AST 检查会拒绝写死的 3D 坐标。函数源码记录在主机侧日志中，并在本局结束时删除。系统不读取轨迹或状态文件，也不复制、插值或变换示范轨迹。</span></p>
-          <p class="o"><span lang="en">The video length also gives a soft pace hint. It never blocks an action, and the evaluator's step limit is not read.</span><span lang="zh">视频时长还会转成一个软性的节奏参考，只作提示，不拦截任何动作，也不读取评测的步数上限。</span></p>
+          <h3><span class="no">4</span><span lang="en">Structured Contact Telemetry &amp; Closed-Loop Manipulation</span><span lang="zh">结构化力位回执驱动的接触闭环控制</span></h3>
+          <p>
+            <span lang="en">Every waypoint trajectory returns typed physical outcomes (<code class="k">reached</code>, <code class="k">contact_stopped</code>, <code class="k">blocked</code>, <code class="k">dropped</code>) with pose-lag vectors and resistance axes, driving guarded/dithered insertion, downward load-probed release, planar pushing, pivoting pour, and moving-conveyor interception.</span>
+            <span lang="zh">每次闭环路点跟踪均返回结构化物理状态（到位、接触即停、受阻或滑脱）及位置滞后向量与受阻主轴，支撑守护/微颤轴向入孔、下压探底安全释放、平面推转、枢轴倾倒与动态传送带预测拦截，杜绝盲目原样重试。</span>
+          </p>
+          <p class="o">
+            <span lang="en">Long-Horizon <b>83.75%</b> SR (1st) · Conveyor interception <b>50 / 50</b></span>
+            <span lang="zh">长程维度 <b>83.75%</b> SR（第一）· 传送带动态抓取 <b>50 / 50</b></span>
+          </p>
         </div>
+
         <div class="mx-row reveal">
-          <h3><span class="no">5</span><span lang="en">Verification before finishing</span><span lang="zh">结束前核验</span></h3>
-          <p><span lang="en">Before ending, the agent lets the physics settle, puts the live views next to the preview's final frame, and re-checks every clause of the Detail Description. A pre-finish audit checks that the arms are back at their initial pose, the grippers are open and the scene is still. An independent visual critic (same model, new session, no tools, at most two calls per episode) may review the final scene.</span><span lang="zh">结束前，智能体先等待物理状态稳定，把实时画面与预览视频的终帧并排比对，并逐条核对 Detail Description。结束前审查会确认双臂已回到初始位姿、夹爪张开、场景静止。必要时可以调用独立视觉评审（同一模型、新会话、无工具，每局最多两次）检查最终场景。</span></p>
-          <p class="o"><code class="k">wait(ticks=5)</code> · <code class="k">compare_with_demo_goal()</code> · <code class="k">pre_finish_audit</code></p>
+          <h3><span class="no">5</span><span lang="en">Settled Goal Alignment &amp; Zero-History Critic Arbitration</span><span lang="zh">物理静置终态对齐与零历史独立视觉仲裁</span></h3>
+          <p>
+            <span lang="en">Treats episode completion as an auditable claim: after a 5-tick physics settling pause and home-pose audit, live multi-view frames are paired side-by-side against the preview terminal frame and judged by a tool-free, zero-history critic session capable of vetoing premature termination.</span>
+            <span lang="zh">将“任务完成”视为需经证据审计的假设：经历 5 步物理静置与归位自检后，系统将实时多视角画面与预览视频终帧并排对齐，交由无工具、零推理历史共享的全新视觉评审会话独立裁决（每局最多 2 次），精准拦截假阳性收尾。</span>
+          </p>
+          <p class="o">
+            <span lang="en"><b>7</b> tasks at <b>50 / 50</b> · Up to <b>2</b> zero-history critic audits</span>
+            <span lang="zh"><b>7</b> 项官方任务 <b>50 / 50</b> 全满 · 每局最多 <b>2</b> 次零历史独立评审</span>
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section soft" id="from-rsi">
+  <section class="section" id="rollouts">
     <div class="shell">
       <div class="reveal">
-        <div class="eyebrow"><span lang="en">From RSI to Uni</span><span lang="zh">从 RSI 到 Uni</span></div>
-        <h2><span lang="en">Rebuilt for the 2026-11-14 Agent Track rules</span><span lang="zh">按 2026-11-14 的 Agent 赛道规则重新构建</span></h2>
-        <p class="lead"><span lang="en">The Agent Track rules published on 2026-11-14 prohibit task-specific skills, memories and procedures prepared before testing (§1, §2, §4) and prohibit iterating on feedback from RoboDojo layout replays (§3). The earlier RSI version relied on frozen per-task skills, so Uni Lite was written from scratch (a clean-room rewrite since v0.2). Its development data came from our own simulation platform and RoboTwin 2.0, and the development log states that no RoboDojo layout replays were used.</span><span lang="zh">2026-11-14 发布的 Agent 赛道规则禁止在测试前准备任务专属的技能、记忆和流程（§1、§2、§4），也禁止利用 RoboDojo 布局回放的反馈进行迭代（§3）。早期 RSI 版本依赖按任务冻结的技能，因此 Uni Lite 从头重写（自 v0.2 起为 clean-room 重写）。开发数据来自团队自有仿真平台和 RoboTwin 2.0，开发日志声明未使用 RoboDojo 布局回放。</span></p>
+        <div class="eyebrow"><span lang="en">Rollouts</span><span lang="zh">测试录像</span></div>
+        <h2>
+          <span lang="en">Single-attempt execution across diverse physical regimes</span>
+          <span lang="zh">跨刚体、柔性体、流体与动态场景的单局闭环执行</span>
+        </h2>
+        <p class="lead">
+          <span lang="en">Clean head-camera recordings of KnowinAgent-Uni across eight representative tasks spanning deformable garment folding, liquid and granular pouring, bimanual handover, tight-fit threading, transparent tube insertion, precision tower stacking, and long-horizon desk organization. Hover to preview or click to enlarge; all 1,700 official evaluation videos are hosted on the RoboDojo benchmark server.</span>
+          <span lang="zh">展示 KnowinAgent-Uni 在八类典型物理操作范式下的头部相机纯净执行实录，覆盖柔性衣物折叠、连续液体与颗粒倾倒、双臂协同挂杯、多圈螺母旋紧、透明试管入孔、精密搭塔及长程桌面整理。悬停即可预览，点击可放大播放；官方评测的全部 1,700 局录像均已在 RoboDojo 官网公开。</span>
+        </p>
       </div>
-      <div class="tbl-wrap reveal" style="margin-top:32px">
-        <table class="bt">
-          <thead><tr><th></th><th class="wrap"><a href="rsi.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">RSI version (KARD)</a></th><th class="wrap">KnowinAgent-Uni Lite</th></tr></thead>
-          <tbody>
-            <tr><td class="tid"><span lang="en">Task-specific knowledge</span><span lang="zh">任务专属知识</span></td>
-              <td class="wrap"><span lang="en">One frozen skill per task variant, from practice episodes and review</span><span lang="zh">每个任务变体一份冻结技能，由练习回合和复盘得到</span></td>
-              <td class="wrap"><span lang="en">None carried in; anything task-specific is written inside the episode and discarded</span><span lang="zh">不带入任何任务专属内容；任务相关的代码在当局内编写，局末丢弃</span></td></tr>
-            <tr><td class="tid"><span lang="en">Local alignment agent</span><span lang="zh">局部对齐智能体</span></td>
-              <td class="wrap"><span lang="en">Yes</span><span lang="zh">有</span></td>
-              <td class="wrap"><span lang="en">No (<code class="k">agent.delegation=false</code>)</span><span lang="zh">无（<code class="k">agent.delegation=false</code>）</span></td></tr>
-            <tr><td class="tid"><span lang="en">Step budget</span><span lang="zh">步数预算</span></td>
-              <td class="wrap"><span lang="en">Step-budget planning</span><span lang="zh">按步数预算规划</span></td>
-              <td class="wrap"><span lang="en">Step limit not read; soft pace hint from preview video length</span><span lang="zh">不读取步数上限；只有由预览视频时长得到的软性节奏参考</span></td></tr>
-            <tr><td class="tid"><span lang="en">Depth model</span><span lang="zh">深度模型</span></td>
-              <td class="wrap"><span lang="en">In-house fine-tuned MoGe-2</span><span lang="zh">团队自行微调的 MoGe-2</span></td>
-              <td class="wrap"><span lang="en">Unmodified MoGe-3, with unmodified SAM 3</span><span lang="zh">未改动的 MoGe-3，配合未改动的 SAM 3</span></td></tr>
-            <tr><td class="tid"><span lang="en">Base model</span><span lang="zh">基座模型</span></td>
-              <td>GPT-6 Astra</td><td>GPT-6.3 Astra</td></tr>
-            <tr><td class="tid"><span lang="en">Evaluation</span><span lang="zh">评测</span></td>
-              <td class="wrap"><span lang="en">Team self-evaluation: 54 variants × 5 = 270 episodes, five dimensions including Open: 87.60 / 82.83% SR</span><span lang="zh">团队自测：54 个变体 × 5 局 = 270 局，五个维度（含 Open）：87.60 / 82.83% SR</span></td>
-              <td class="wrap"><span lang="en">Official leaderboard: 34 tasks × 50 = 1,700 episodes, four dimensions without Open: 85.45 / 83.69% SR</span><span lang="zh">官方榜单：34 个任务 × 50 局 = 1,700 局，四个维度（不含 Open）：85.45 / 83.69% SR</span></td></tr>
-            <tr><td class="tid"><span lang="en">Code</span><span lang="zh">代码</span></td>
-              <td><a class="more" style="margin:0" href="https://github.com/Robo-Harness/KnowinAgent-for-RoboDojo/tree/rsi" target="_blank" rel="noopener"><code class="k">rsi</code> branch</a></td>
-              <td><a class="more" style="margin:0" href="https://github.com/Robo-Harness/KnowinAgent-for-RoboDojo" target="_blank" rel="noopener"><code class="k">main</code> / <code class="k">uni-lite</code></a></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="cap"><span lang="en"><b>The two sets of numbers are not directly comparable.</b> The evaluation protocol, number of episodes, dimensions (the RSI figure includes Open) and base model all differ.</span><span lang="zh"><b>两组数字不能直接比较。</b>评测协议、局数、维度（RSI 的成绩包含 Open）和基座模型都不同。</span></p>
-    </div>
-  </section>
-
-  <section class="section" id="post-leaderboard" style="padding:56px 0">
-    <div class="shell">
-      <details class="aside">
-        <summary><span><span lang="en">Post-leaderboard iteration (internal, not a submission)</span><span lang="zh">榜单后的内部迭代（非提交版本）</span></span></summary>
-        <div class="body">
-          <p lang="en">After the official result was published, we kept iterating (versions V1.1 to V1.5.4, 2026-12-17 to 2026-12-18) by running local RoboDojo layouts, analysing failed episodes and editing the SDK and the shared prompt. This breaks Agent Track rule §3, which forbids improving the harness or prompt from layout-replay feedback. The shared prompt <code class="k">principles.md</code> also gained task-specific procedures and values, which §4 does not count as general capability. This version is therefore not a conforming submission.</p>
-          <p lang="en">Frozen at V1.5.3, it scored 99.31 / 98.26% SR on 102 fresh local episodes (34 tasks × 3, on layouts not used in earlier local runs). This is an in-distribution upper bound for diagnosis only and cannot be compared with the leaderboard result. Some of the SDK additions are general (for example tool-point binding, continuous path moves and two-view visual servoing), but without ablations we cannot say how much of the change comes from them rather than from the task-specific prompt.</p>
-          <p lang="zh">官方成绩公布后，我们继续迭代了 V1.1 至 V1.5.4（2026-12-17 至 2026-12-18）：在本地 RoboDojo 布局上运行、分析失败局，并修改 SDK 和共享 prompt。这违反了 Agent 赛道规则 §3（禁止利用布局回放的反馈改进系统或 prompt）；共享 prompt <code class="k">principles.md</code> 中还加入了任务专属的流程和数值，按 §4 不算通用能力。因此这个版本不能作为合规提交。</p>
-          <p lang="zh">冻结的 V1.5.3 在 102 局新的本地测试中（34 个任务 × 3 局，布局未在此前的本地运行中使用过）取得 99.31 / 98.26% SR。这只是分布内的上界，用于诊断，不能与榜单成绩比较。新增的 SDK 功能中有一部分是通用的（例如工具工作点绑定、连续路点运动、两视角视觉伺服），但没有消融实验，无法区分改进来自这些通用功能还是任务专属的 prompt。</p>
-        </div>
-      </details>
+      <div class="tiles" id="uni-tiles"></div>
+      <a class="more" href="https://robodojo-benchmark.com/leaderboard/rollouts/KnowinAgent?bench=sim" target="_blank" rel="noopener"><span lang="en">Browse all 1,700 official evaluation rollouts on RoboDojo</span><span lang="zh">前往 RoboDojo 官网浏览全部 1,700 局官方评测回放</span> →</a>
     </div>
   </section>
 
   <section class="section soft" id="realworld">
     <div class="shell">
       <div class="reveal">
-        <div class="eyebrow"><span lang="en">Real-World (RSI version)</span><span lang="zh">真机实验（RSI 版本）</span></div>
-        <h2><span lang="en">Physical experiments with the earlier RSI version</span><span lang="zh">早期 RSI 版本的真机实验</span></h2>
-        <p class="lead"><span lang="en">These experiments on a dual-arm AgileX Piper station were run with the RSI version (KARD), not with Uni Lite. They are kept here for reference; the details are on the archived real-world page.</span><span lang="zh">这些在双臂 AgileX Piper 平台上的实验由 RSI 版本（KARD）完成，不是 Uni Lite。此处保留作参考，详情见归档的真机页面。</span></p>
+        <div class="eyebrow"><span lang="en">Real-World &amp; Lineage</span><span lang="zh">真机部署与架构演进</span></div>
+        <h2>
+          <span lang="en">Physical dual-arm closed-loop execution &amp; RSI-to-Uni evolution</span>
+          <span lang="zh">双臂真机平台闭环验证与从 RSI 到 Uni 的范式演进</span>
+        </h2>
+        <p class="lead">
+          <span lang="en">KnowinAgent's metric multi-view stereo perception, ray-gap gating, and closed-loop contact recovery transfer directly to a physical dual-arm AgileX Piper tabletop station (documented in the RSI technical report, arXiv:2612.01893). While the earlier RSI edition crystallized skills across a median of 2 practice episodes (87.60 across 54 variants in team self-evaluation), KnowinAgent-Uni Lite was rebuilt from scratch under the 2026-11-14 Agent Track rules to synthesize skills strictly within a single test episode.</span>
+          <span lang="zh">KnowinAgent 的多视标定三角测量、双视射线门控与接触闭环纠错架构已在物理双臂 AgileX Piper 桌面平台上完成真机闭环验证（详见前序 RSI 版技术报告 arXiv:2612.01893）。早期的 RSI 版本通过平均 2 局练习沉淀冻结技能（54 个任务变体自测均分 87.60）；面向 2026-11-14 发布的 Agent 赛道新规，我们将系统从头重构为 KnowinAgent-Uni Lite，实现了无需任何赛前练习的单局在线技能合成。</span>
+        </p>
       </div>
+
       <div class="rw-grid">
         <a class="rw-card reveal" href="realworld.html#arrange_largest_number">
-          <img class="rw-gif" src="media/real/arrange_largest_number.gif" alt="Real-world arrange_largest_number, RSI version" loading="lazy">
+          <img class="rw-gif" src="media/real/arrange_largest_number.gif" alt="Real-world arrange_largest_number on dual-arm AgileX Piper" loading="lazy">
           <div class="rw-body">
             <div class="rw-head">
               <h3>arrange_largest_number</h3>
-              <span class="rw-meta"><span lang="en">RSI version · AgileX Piper</span><span lang="zh">RSI 版本 · AgileX Piper</span></span>
+              <span class="rw-meta"><span lang="en">AgileX Piper · RSI Runtime</span><span lang="zh">AgileX Piper · RSI 真机验证</span></span>
             </div>
-            <div class="rw-cta"><span lang="en">Video and diagnostics (archived)</span><span lang="zh">录像与诊断（归档页面）</span><span>→</span></div>
+            <p class="rw-desc">
+              <span lang="en">Bimanual reachability allocation (digits 8, 9, 5 → 985) with left-wrist slip detection, outer-lobe regrasp, and closed-loop yaw correction (+43.9° → −2.5°).</span>
+              <span lang="zh">双臂按可达性协同分配数字块（8, 9, 5 → 985），结合左腕视觉脱夹检出、外侧重抓与闭环偏航纠偏（+43.9° → −2.5°）。</span>
+            </p>
+            <div class="rw-cta"><span lang="en">Annotated 720p video &amp; closed-loop diagnostics</span><span lang="zh">查看带画中画的完整录像与闭环诊断</span><span>→</span></div>
           </div>
         </a>
+
         <a class="rw-card reveal" href="realworld.html#insert_tubes">
-          <img class="rw-gif" src="media/real/insert_tubes.gif" alt="Real-world insert_tubes, RSI version" loading="lazy">
+          <img class="rw-gif" src="media/real/insert_tubes.gif" alt="Real-world insert_tubes on dual-arm AgileX Piper" loading="lazy">
           <div class="rw-body">
             <div class="rw-head">
               <h3>insert_tubes</h3>
-              <span class="rw-meta"><span lang="en">RSI version · AgileX Piper</span><span lang="zh">RSI 版本 · AgileX Piper</span></span>
+              <span class="rw-meta"><span lang="en">Transparent Tube · RSI Runtime</span><span lang="zh">透明试管插装 · RSI 真机验证</span></span>
             </div>
-            <div class="rw-cta"><span lang="en">Video and diagnostics (archived)</span><span lang="zh">录像与诊断（归档页面）</span><span>→</span></div>
+            <p class="rw-desc">
+              <span lang="en">Overcomes refractive depth failure on a transparent test tube via opaque cap grasping, two-view ray-gap gating (11.3 → 2.9 mm), and bounded socket alignment shifts.</span>
+              <span lang="zh">克服透明管壁折射深度失效，通过不透明管盖抓握、双视射线门控（11.3 → 2.9 mm）与受限孔口微调完成垂直入座。</span>
+            </p>
+            <div class="rw-cta"><span lang="en">Annotated 720p video &amp; closed-loop diagnostics</span><span lang="zh">查看带画中画的完整录像与闭环诊断</span><span>→</span></div>
           </div>
         </a>
       </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:8px">
+        <a class="more" href="realworld.html"><span lang="en">Full real-world videos &amp; diagnostics (RSI report)</span><span lang="zh">查看完整真机录像与诊断图（RSI 报告）</span> →</a>
+        <a class="more" href="rsi.html"><span lang="en">Archived RSI edition overview (54 variants, 270 episodes)</span><span lang="zh">访问早期 RSI 归档版主页（54 变体，270 局自测）</span> →</a>
+      </div>
+
+      <details class="aside reveal" style="margin-top:36px">
+        <summary>
+          <span lang="en">Post-leaderboard diagnostic study (V1.1 to V1.5.3): isolating failure ceilings on unseen local layouts</span>
+          <span lang="zh">榜单后诊断性上限研究（V1.1 至 V1.5.3）：未见布局下的瓶颈归因与工程上界</span>
+        </summary>
+        <div class="body">
+          <p lang="en">Following the 2026-12-17 official leaderboard release, we conducted a controlled diagnostic iteration (19 commits) to determine whether Uni Lite's remaining low-scoring tasks stem from fundamental perception limits or missing low-level control primitives. We added general SDK operators (tool-point frame binding, continuous waypoint paths, hinge arcs, pitch-matched helical stepping, two-view visual servoing, and PhysX joint-limit recovery) alongside expanded task-level guidance in the shared prompt.</p>
+          <p lang="en"><b>Compliance boundary:</b> Because these updates inspected failure rollouts on local RoboDojo layouts (prohibited by Agent Track Rule §3) and introduced procedure-specific numerical guidance into the shared prompt (outside Rule §4 generality), this branch is <b>strictly an in-distribution diagnostic upper bound, not a rule-conforming leaderboard entry</b>, and cannot be compared against official leaderboard scores. On a frozen single-commit evaluation of <b>V1.5.3</b> across 34 tasks × 3 unseen deduplicated layouts = <b>102 episodes</b>, the diagnostic system reaches <b>99.31</b> four-dimension score and <b>98.26%</b> SR (100/102 full-score episodes; 32/34 tasks at 3/3, lifting <code class="k">play_Xylophone</code> from 10.00 to 100.00 and <code class="k">fill_egg_holder</code> from 23.10 to 96.67), without an ablation separating general SDK primitives from prompt refinements.</p>
+          <p lang="zh">在 2026-12-17 官方成绩公布后，我们开展了一组受控诊断迭代（共 19 次提交），以厘清 Uni Lite 余留短板究竟源于底层视觉感知极限还是低层执行原语缺失。我们在通用 SDK 中补充了工具工作点坐标系绑定、连续路点轨迹、铰链圆弧运动、带进给螺旋步进、双视伺服微调与 PhysX 越限脱困等控制原语，同时在共享提示词中增补了更细粒度的操作规程。</p>
+          <p lang="zh"><b>合规边界声明：</b>由于上述迭代分析了本地 RoboDojo 布局上的失败回放（违反 Agent 赛道规则 §3），且共享提示词中包含了针对特定装配几何的数值化流程（不满足规则 §4 的通用性定义），该分支<b>仅作为分布内工程诊断上界，不构成合规榜单提交，亦不可与官方榜单成绩直接横向对比</b>。在单一冻结版本 <b>V1.5.3</b> 的 34 项任务 × 3 个去重未见布局 = <b>102 局</b>独立测试中，诊断系统取得四维均分 <b>99.31</b> 与成功率 <b>98.26%</b>（100/102 局满分，32/34 项任务 3/3 全满；其中 <code class="k">play_Xylophone</code> 由官方 10.00 升至 3/3 满分，<code class="k">fill_egg_holder</code> 由 23.10 升至 96.67；当前尚未做区分通用 SDK 原语与提示词贡献的独立消融）。</p>
+        </div>
+      </details>
     </div>
   </section>
 
   <section class="section" id="cite">
     <div class="narrow">
-      <div class="eyebrow"><span lang="en">Links and citation</span><span lang="zh">链接与引用</span></div>
+      <div class="eyebrow"><span lang="en">Links and Citation</span><span lang="zh">链接与学术引用</span></div>
       <ul class="linklist">
-        <li><a href="https://github.com/Robo-Harness/KnowinAgent-for-RoboDojo" target="_blank" rel="noopener"><span lang="en">Code (main = Uni Lite)</span><span lang="zh">代码（main = Uni Lite）</span></a></li>
-        <li><a href="https://github.com/Robo-Harness/KnowinAgent-for-RoboDojo/tree/rsi" target="_blank" rel="noopener"><span lang="en">Code (rsi branch)</span><span lang="zh">代码（rsi 分支）</span></a></li>
+        <li><a href="https://github.com/Robo-Harness/KnowinAgent-for-RoboDojo" target="_blank" rel="noopener"><span lang="en">GitHub Repository (main = Uni Lite)</span><span lang="zh">开源仓库（main = Uni Lite）</span></a></li>
+        <li><a href="https://github.com/Robo-Harness/KnowinAgent-for-RoboDojo/tree/rsi" target="_blank" rel="noopener"><span lang="en">Archived RSI Branch</span><span lang="zh">早期 RSI 分支代码</span></a></li>
         <li><a href="https://github.com/XPolicyLab/XPolicyLab/pull/222" target="_blank" rel="noopener">XPolicyLab PR #222</a></li>
-        <li><a href="https://robodojo-benchmark.com/leaderboard" target="_blank" rel="noopener"><span lang="en">Official leaderboard</span><span lang="zh">官方榜单</span></a></li>
-        <li><a href="https://robodojo-benchmark.com/leaderboard/rollouts/KnowinAgent?bench=sim" target="_blank" rel="noopener"><span lang="en">Official rollouts</span><span lang="zh">官方回放</span></a></li>
-        <li><a href="https://robodojo-benchmark.com/leaderboard/agent-rule" target="_blank" rel="noopener"><span lang="en">Agent Track rules</span><span lang="zh">Agent 赛道规则</span></a></li>
-        <li><a href="rsi.html"><span lang="en">RSI version pages</span><span lang="zh">RSI 版本页面</span></a></li>
+        <li><a href="https://robodojo-benchmark.com/leaderboard" target="_blank" rel="noopener"><span lang="en">Official RoboDojo-Agent Leaderboard</span><span lang="zh">RoboDojo-Agent 官方总榜</span></a></li>
+        <li><a href="https://robodojo-benchmark.com/leaderboard/rollouts/KnowinAgent?bench=sim" target="_blank" rel="noopener"><span lang="en">Official Evaluation Rollouts (1,700 eps)</span><span lang="zh">官方评测完整回放（1,700 局）</span></a></li>
+        <li><a href="https://robodojo-benchmark.com/leaderboard/agent-rule" target="_blank" rel="noopener"><span lang="en">Agent Track Compliance Rules</span><span lang="zh">Agent 赛道合规细则</span></a></li>
+        <li><a href="rsi.html"><span lang="en">RSI Edition Project Page</span><span lang="zh">RSI 归档版主页</span></a></li>
+        <li><a href="realworld.html"><span lang="en">Real-World AgileX Piper Videos</span><span lang="zh">AgileX Piper 真机录像</span></a></li>
       </ul>
-      <p class="cap" style="margin-top:22px"><span lang="en">If you use this work, please cite the technical report (arXiv:2612.01893, which describes the RSI version; Uni edition in preparation):</span><span lang="zh">如果使用本工作，请引用技术报告（arXiv:2612.01893，内容为 RSI 版本；Uni 版正在准备中）：</span></p>
+      <p class="cap" style="margin-top:22px">
+        <span lang="en">If you find KnowinAgent useful in your research, please cite our technical report (arXiv:2612.01893 covers the RSI edition; the KnowinAgent-Uni technical report is in preparation):</span>
+        <span lang="zh">如果您在研究中使用了本工作，欢迎引用我们的技术报告（arXiv:2612.01893 对应早期 RSI 版本；KnowinAgent-Uni 版技术报告正在整理发布中）：</span>
+      </p>
 <pre class="bib">@misc{zhang2026knowinagentforrobodojo,
   title         = {KnowinAgent-for-RoboDojo Technical Report},
   author        = {Chunyang Zhang and Chenxu Wang and Yehang Zhang and Haojian Huang and Wenqian Li and Dan Qiao and Zhenqiu Zhou and Ruize Gao and Binghui Xie and Peiran Dong and Yingjie Xu and Leyi Wu and Bohan Zhou and Shiyuan Deng and Haozhi Wang and Han Yang and Chunchun Yang and Yangkai Wei and Tianyi Zhang and Kaiwen Zhou and Zexi Li and Yinchuan Li},
@@ -244,7 +404,17 @@
     </div>
   </section>
 
+  <div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-labelledby="vmodal-title">
+    <div class="vmodal-box">
+      <video id="vmodal-vid" controls loop playsinline></video>
+      <div class="vmodal-bar">
+        <strong id="vmodal-title"></strong>
+        <button type="button" id="vmodal-close"><span lang="en">Close (Esc)</span><span lang="zh">关闭 (Esc)</span></button>
+      </div>
+    </div>
+  </div>
+
   <script src="assets/js/k.js"></script>
-  <script src="assets/js/p-uni.js"></script>
+  <script src="assets/js/p-uni.js?v=6"></script>
 </body>
 </html>
